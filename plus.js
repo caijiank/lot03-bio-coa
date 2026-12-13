@@ -56,7 +56,7 @@ const dock=el('div',null,'dock');for(let [t,u] of [['Home','index'],['Catalog','
 document.body.append(dock,link('WhatsApp','contact.html#whatsapp','floatwa'))
 const copywa=$('#copywa')
 if(copywa)copywa.onclick=async()=>{try{await navigator.clipboard.writeText('+447344068989');copywa.textContent=tr('Copied','已复制')}catch{copywa.textContent='+447344068989'}}
-$('header nav').append(btn(cn?'English':'简体中文',()=>{state.zh=!cn;store();location.reload()},'lang'))
+
 update()
 if(cn){document.documentElement.lang='zh-CN';const dictionary=window.translations||{};let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(['SCRIPT','STYLE'].includes(node.parentElement.tagName))continue;let v=node.nodeValue.trim();if(node.parentElement.tagName==='OPTION')continue;let key=v.replace(/^[←] | [→↗↓]$/g,'');if(Object.hasOwn(dictionary,key))node.nodeValue=node.nodeValue.replace(key,dictionary[key]);else node.nodeValue=node.nodeValue.replace('Independent archive','独立资料库').replace(' enquiries ·',' 咨询 ·').replace('Documents:','报告数：').replace('Distinct lots:','批次数：').replace(/(\d+) reports?/,'$1 份报告')}for(let a of $$('input[placeholder]'))a.placeholder=a.id==='faq'?'搜索常见问题':'搜索产品名称或批号';for(let sel of $$('select'))if(sel.closest('.tools'))sel.options[0].textContent='全部分类'}
 })()
@@ -103,4 +103,75 @@ function play(){v.muted=true;v.play().catch(paint)}
 b.onclick=()=>v.paused?play():v.pause()
 v.onplay=v.onpause=paint;paint()
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
+})()
+
+;(()=>{
+const picker=document.querySelector('#locale25'),menu=document.querySelector('.drop25')
+if(!picker)return
+const key='archive-'+document.body.className
+function read(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
+const state=read(),lang=new URLSearchParams(location.search).get('lang')||state.locale|| (state.zh?'zh-CN':'en-US')
+picker.value=lang
+picker.onchange=()=>{try{localStorage.setItem(key,JSON.stringify({...read(),locale:picker.value,zh:picker.value==='zh-CN'}));location.reload()}catch{location.search='?lang='+picker.value}}
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
+document.documentElement.lang=lang
+if(lang==='zh-CN'||lang==='en-US')return
+const data={
+'en-US':'Home|Products|Manufacturing|COA library|Guides|Resources|Request a quote|Gallery|Partners|Contact|My list|About & FAQ|Find a COA|Custom peptide packaging|Shipping & delivery|Peptide wholesale in China|Retatrutide wholesale|Peptide pens & cartridges|Starting a pen business|Made-to-order manufacturing|Peptide nasal spray guide|Product gallery|All images|Featured|Search images|Product catalog|Catalog entries|Certificates|Laboratories|Explore|Company|Privacy|Terms|Blog|Vial line footage|Search by name or lot|View gallery|Contact this site|Back to top|Quality guide|Field notes|Search name or lot number|View product|Open email draft|Find reports|Reading a COA|View all entries|Featured records',
+de:'Startseite|Produkte|Herstellung|COA-Archiv|Leitfäden|Ressourcen|Angebot anfragen|Galerie|Partner|Kontakt|Meine Liste|Über uns & FAQ|COA suchen|Individuelle Verpackung|Versand & Lieferung|Peptidgroßhandel in China|Retatrutid-Großhandel|Peptid-Pens & Patronen|Einstieg ins Pen-Geschäft|Auftragsfertigung|Nasenspray-Leitfaden|Produktgalerie|Alle Bilder|Auswahl|Bilder suchen|Produktkatalog|Katalogeinträge|Zertifikate|Labore|Entdecken|Unternehmen|Datenschutz|Bedingungen|Blog|Produktionsvideo|Nach Name oder Charge suchen|Galerie ansehen|Kontakt aufnehmen|Nach oben|Qualitätsleitfaden|Notizen|Name oder Charge suchen|Produkt ansehen|E-Mail-Entwurf öffnen|Berichte suchen|COA lesen|Alle Einträge|Ausgewählte Einträge',
+fr:'Accueil|Produits|Fabrication|Bibliothèque COA|Guides|Ressources|Demander un devis|Galerie|Partenaires|Contact|Ma liste|À propos et FAQ|Trouver un COA|Emballage personnalisé|Expédition et livraison|Vente en gros en Chine|Rétatrutide en gros|Stylos et cartouches|Lancer une activité de stylos|Fabrication sur mesure|Guide du spray nasal|Galerie de produits|Toutes les images|Sélection|Rechercher des images|Catalogue de produits|Références|Certificats|Laboratoires|Explorer|Entreprise|Confidentialité|Conditions|Blog|Vidéo de production|Recherche par nom ou lot|Voir la galerie|Nous contacter|Haut de page|Guide qualité|Notes|Nom ou numéro de lot|Voir le produit|Ouvrir le brouillon|Trouver les rapports|Lire un COA|Tout voir|À la une',
+es:'Inicio|Productos|Fabricación|Biblioteca COA|Guías|Recursos|Pedir presupuesto|Galería|Socios|Contacto|Mi lista|Información y preguntas|Buscar COA|Envases personalizados|Envío y entrega|Venta al por mayor en China|Retatrutida al por mayor|Plumas y cartuchos|Negocio de plumas|Fabricación a medida|Guía de aerosol nasal|Galería de productos|Todas las imágenes|Destacados|Buscar imágenes|Catálogo de productos|Referencias|Certificados|Laboratorios|Explorar|Empresa|Privacidad|Condiciones|Blog|Vídeo de producción|Buscar por nombre o lote|Ver galería|Contactar|Volver arriba|Guía de calidad|Notas|Nombre o lote|Ver producto|Abrir borrador|Buscar informes|Leer un COA|Ver todo|Registros destacados',
+it:'Home|Prodotti|Produzione|Archivio COA|Guide|Risorse|Richiedi preventivo|Galleria|Partner|Contatti|La mia lista|Chi siamo e FAQ|Cerca COA|Confezioni personalizzate|Spedizione e consegna|Ingrosso in Cina|Retatrutide all’ingrosso|Penne e cartucce|Avviare un’attività di penne|Produzione su misura|Guida allo spray nasale|Galleria prodotti|Tutte le immagini|In evidenza|Cerca immagini|Catalogo prodotti|Voci|Certificati|Laboratori|Esplora|Azienda|Privacy|Condizioni|Blog|Video di produzione|Cerca per nome o lotto|Vedi galleria|Contattaci|Torna su|Guida alla qualità|Note|Nome o lotto|Vedi prodotto|Apri bozza|Cerca rapporti|Leggere un COA|Vedi tutto|Voci in evidenza',
+nl:'Start|Producten|Productie|COA-bibliotheek|Gidsen|Bronnen|Offerte aanvragen|Galerij|Partners|Contact|Mijn lijst|Over ons en FAQ|COA zoeken|Verpakking op maat|Verzending en levering|Groothandel in China|Retatrutide groothandel|Pennen en patronen|Een penbedrijf starten|Productie op maat|Neusspraygids|Productgalerij|Alle afbeeldingen|Uitgelicht|Afbeeldingen zoeken|Productcatalogus|Vermeldingen|Certificaten|Laboratoria|Verkennen|Bedrijf|Privacy|Voorwaarden|Blog|Productievideo|Zoeken op naam of batch|Galerij bekijken|Contact opnemen|Naar boven|Kwaliteitsgids|Notities|Naam of batchnummer|Product bekijken|E-mail opstellen|Rapporten zoeken|Een COA lezen|Alles bekijken|Uitgelichte items',
+fi:'Etusivu|Tuotteet|Valmistus|COA-kirjasto|Oppaat|Resurssit|Pyydä tarjous|Galleria|Kumppanit|Yhteystiedot|Oma lista|Tietoa ja UKK|Hae COA|Yksilölliset pakkaukset|Kuljetus ja toimitus|Tukkukauppa Kiinassa|Retatrutidin tukkumyynti|Kynät ja säiliöt|Kynäliiketoiminnan aloitus|Tilausvalmistus|Nenäsumuteopas|Tuotegalleria|Kaikki kuvat|Poiminnat|Hae kuvia|Tuoteluettelo|Tuotteita|Todistukset|Laboratoriot|Tutustu|Yritys|Tietosuoja|Ehdot|Blogi|Tuotantovideo|Hae nimellä tai erällä|Näytä galleria|Ota yhteyttä|Takaisin ylös|Laatuopas|Muistiinpanot|Nimi tai eränumero|Näytä tuote|Avaa sähköpostiluonnos|Hae raportteja|COA:n lukeminen|Näytä kaikki|Poimintoja',
+nb:'Hjem|Produkter|Produksjon|COA-bibliotek|Veiledninger|Ressurser|Be om tilbud|Galleri|Partnere|Kontakt|Min liste|Om oss og FAQ|Finn COA|Tilpasset emballasje|Frakt og levering|Engroshandel i Kina|Retatrutid i engros|Penner og patroner|Starte en pennvirksomhet|Produksjon på bestilling|Nesesprayguide|Produktgalleri|Alle bilder|Utvalgte|Søk etter bilder|Produktkatalog|Oppføringer|Sertifikater|Laboratorier|Utforsk|Selskap|Personvern|Vilkår|Blogg|Produksjonsvideo|Søk på navn eller parti|Vis galleri|Kontakt oss|Til toppen|Kvalitetsguide|Notater|Navn eller partinummer|Vis produkt|Åpne e-postutkast|Finn rapporter|Lese et COA|Vis alle|Utvalgte oppføringer',
+sv:'Hem|Produkter|Tillverkning|COA-bibliotek|Guider|Resurser|Begär offert|Galleri|Partner|Kontakt|Min lista|Om oss och frågor|Hitta COA|Anpassad förpackning|Frakt och leverans|Partihandel i Kina|Retatrutid i parti|Pennor och patroner|Starta pennföretag|Beställningstillverkning|Guide till nässpray|Produktgalleri|Alla bilder|Utvalda|Sök bilder|Produktkatalog|Poster|Intyg|Laboratorier|Utforska|Företag|Integritet|Villkor|Blogg|Produktionsvideo|Sök på namn eller parti|Visa galleri|Kontakta oss|Till toppen|Kvalitetsguide|Anteckningar|Namn eller partinummer|Visa produkt|Öppna utkast|Hitta rapporter|Läsa ett COA|Visa alla|Utvalda poster',
+da:'Forside|Produkter|Produktion|COA-bibliotek|Vejledninger|Ressourcer|Få et tilbud|Galleri|Partnere|Kontakt|Min liste|Om os og FAQ|Find COA|Tilpasset emballage|Fragt og levering|Engroshandel i Kina|Retatrutid i engros|Penne og patroner|Start en pennevirksomhed|Specialproduktion|Næsesprayguide|Produktgalleri|Alle billeder|Udvalgte|Søg billeder|Produktkatalog|Poster|Certifikater|Laboratorier|Udforsk|Virksomhed|Privatliv|Vilkår|Blog|Produktionsvideo|Søg efter navn eller parti|Vis galleri|Kontakt os|Til toppen|Kvalitetsguide|Noter|Navn eller partinummer|Vis produkt|Åbn mailkladde|Find rapporter|Læs et COA|Vis alle|Udvalgte poster',
+'pt-PT':'Início|Produtos|Fabrico|Biblioteca COA|Guias|Recursos|Pedir orçamento|Galeria|Parceiros|Contacto|A minha lista|Sobre nós e FAQ|Encontrar COA|Embalagem personalizada|Envio e entrega|Comércio por grosso na China|Retatrutida por grosso|Canetas e cartuchos|Criar um negócio de canetas|Fabrico por encomenda|Guia de spray nasal|Galeria de produtos|Todas as imagens|Destaques|Pesquisar imagens|Catálogo de produtos|Registos|Certificados|Laboratórios|Explorar|Empresa|Privacidade|Termos|Blogue|Vídeo de produção|Pesquisar por nome ou lote|Ver galeria|Contacte-nos|Voltar ao topo|Guia de qualidade|Notas|Nome ou lote|Ver produto|Abrir rascunho|Procurar relatórios|Ler um COA|Ver tudo|Registos em destaque'}
+const lead={
+de:['Produkte und Prüfberichte','Vergleichen Sie Produkte, prüfen Sie Chargen und lesen Sie die zugehörigen Laborberichte.'],
+nl:['Producten en testrapporten','Vergelijk producten, controleer batchnummers en bekijk de bijbehorende laboratoriumrapporten.'],
+fr:['Produits et rapports d’analyse','Comparez les produits, vérifiez les lots et consultez les rapports de laboratoire associés.'],
+it:['Prodotti e rapporti di analisi','Confronta i prodotti, verifica i lotti e consulta i rapporti di laboratorio.'],
+fi:['Tuotteet ja analyysiraportit','Vertaile tuotteita, tarkista eränumerot ja tutustu laboratorioraportteihin.'],
+nb:['Produkter og analyserapporter','Sammenlign produkter, sjekk partinumre og les laboratorierapportene.'],
+sv:['Produkter och analysrapporter','Jämför produkter, kontrollera partinummer och läs laboratorierapporterna.'],
+da:['Produkter og analyserapporter','Sammenlign produkter, kontrollér partinumre og læs laboratorierapporterne.'],
+es:['Productos e informes de análisis','Compara productos, comprueba los lotes y consulta los informes de laboratorio.'],
+'pt-PT':['Produtos e relatórios de análise','Compare produtos, confirme os lotes e consulte os relatórios laboratoriais.']}
+if(lang==='en-GB'){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+ while(w.nextNode())if(!w.currentNode.parentElement.closest('script,style,select,code'))w.currentNode.nodeValue=w.currentNode.nodeValue.replace(/fulfillment/g,'fulfilment').replace(/organization/g,'organisation').replace(/catalog/g,'catalogue').replace(/Catalog/g,'Catalogue')
+ return
+}
+if(!lead[lang])return
+const en=data['en-US'].split('|'),local=data[lang].split('|'),dict=Object.fromEntries(en.map((x,i)=>[x,local[i]]))
+Object.assign(dict,{Catalog:local[1],COA:local[3],Reports:local[3],'Image gallery':local[21],'Certificate library':local[3],'Manufacturing records':local[2],'Packaging & labels':local[13]})
+dict['Catalog materials are for laboratory research only. Not for human consumption.']={
+ de:'Nur für die Laborforschung. Nicht für den menschlichen Verzehr bestimmt.',
+ nl:'Uitsluitend voor laboratoriumonderzoek. Niet voor menselijke consumptie.',
+ fr:'Réservé à la recherche en laboratoire. Ne pas consommer.',
+ es:'Solo para investigación de laboratorio. No apto para consumo humano.',
+ it:'Solo per ricerca di laboratorio. Non destinato al consumo umano.',
+ fi:'Vain laboratoriotutkimukseen. Ei ihmisravinnoksi.',
+ nb:'Kun til laboratorieforskning. Ikke til konsum.',
+ sv:'Endast för laboratorieforskning. Ej för konsumtion.',
+ da:'Kun til laboratorieforskning. Ikke til indtagelse.',
+ 'pt-PT':'Apenas para investigação laboratorial. Não se destina ao consumo humano.'}[lang]
+function translate(node){
+ if(!node.parentElement||node.parentElement.closest('script,style,#locale25,code'))return
+ const key=node.nodeValue.trim().replace(/^[←] | [→↗↓↑]$/g,'')
+ if(Object.hasOwn(dict,key))node.nodeValue=node.nodeValue.replace(key,dict[key])
+}
+function walk(root){
+ if(root.nodeType===3)return translate(root)
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ while(w.nextNode())translate(w.currentNode)
+}
+walk(document.body)
+const film=document.querySelector('.film18')
+if(film){film.querySelector('h1').textContent=lead[lang][0];film.querySelector('p').textContent=lead[lang][1]}
+for(const input of document.querySelectorAll('input[placeholder]'))if(dict[input.placeholder])input.placeholder=dict[input.placeholder]
+new MutationObserver(changes=>{for(const r of changes)for(const el of r.addedNodes)walk(el)}).observe(document.body,{childList:true,subtree:true})
 })()
