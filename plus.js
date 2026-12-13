@@ -161,6 +161,22 @@ f.onsubmit=e=>{
  }
  input.addEventListener('input',update);update()
 })()
+;(()=>{
+ const input=document.querySelector('#name39'),type=document.querySelector('#type39')
+ if(!input)return
+ const cards=[...document.querySelectorAll('.org39')]
+ function run(){
+  const q=input.value.toLowerCase().trim()
+  let n=0
+  for(const c of cards){
+   c.hidden=!(c.dataset.name.toLowerCase().includes(q)&&(type.value==='4'||c.dataset.type===type.value))
+   if(!c.hidden)n++
+  }
+  document.querySelector('#count39').textContent=n+' / '+cards.length
+  document.querySelector('#none39').hidden=n!==0
+ }
+ input.oninput=type.onchange=run;run()
+})()
 
 ;(()=>{
 const picker=document.querySelector('#locale25'),head=picker.closest('header'),menu=head.querySelector('.more27')
