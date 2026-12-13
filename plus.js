@@ -20,8 +20,18 @@ function update(){
 function controls(r){let box=el('div',null,'controls');for(let k of ['saved','compare']){let b=btn('',null);action(b,k,r);box.append(b)}return box}
 function draw(){
  let wrap=$('#saved');wrap.replaceChildren();let list=by.filter(r=>state.saved.includes(r.url)||state.compare.includes(r.url))
- if(!list.length)wrap.append(link(tr('Browse the catalog to add a record →','浏览目录并添加条目 →'),'catalog.html','btn'))
- const g=el('div',null,'grid');for(let r of list){let card=el('div',null,'card');card.append(link(r.name,r.url),controls(r));g.append(card)}wrap.append(g)
+ const links=el('div',null,'actions')
+ links.append(link(tr('View gallery','查看全部图片')+' · '+by.length,'gallery.html','btn'),link(tr('Catalog','产品目录')+' →','catalog.html'))
+ wrap.append(links)
+ const empty=!list.length
+ if(empty)wrap.append(el('p',tr('No items saved or selected for comparison in this browser.','当前浏览器还没有收藏或加入对比的产品。'),'muted'),el('h2',tr('Featured records','精选产品')))
+ const g=el('div',null,'grid')
+ for(const r of (empty?by.slice(0,3):list)){
+  const card=el('div',null,'card'),a=link('',r.url,'saved33'),img=el('img')
+  img.alt=r.name;img.src=r.image;img.loading='lazy';img.decoding='async'
+  a.append(img,el('b',r.name));card.append(a,controls(r));g.append(card)
+ }
+ wrap.append(g)
  let c=$('#comparison');c.replaceChildren();let selected=data.filter(r=>state.compare.includes(r.url));if(!selected.length)return
  c.append(el('h2',tr('Compare batches','批次对比')));let sc=el('div',null,'scroll'),table=el('table'),h=el('tr')
  for(let t of (cn?['品名','批号','日期','实验室','纯度字段','报告或样品号','文件']:['Name','Lot','Date','Lab','Purity field','Report / sample ID','File']))h.append(el('th',t));table.append(h)
