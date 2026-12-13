@@ -159,6 +159,9 @@ dict['Catalog materials are for laboratory research only. Not for human consumpt
  sv:'Endast för laboratorieforskning. Ej för konsumtion.',
  da:'Kun til laboratorieforskning. Ikke til indtagelse.',
  'pt-PT':'Apenas para investigação laboratorial. Não se destina ao consumo humano.'}[lang]
+const tools26={de:['Etikettenmaße & SVG','Konzentrationsrechner'],fr:['Dimensions et modèle SVG','Calculateur de concentration'],es:['Tamaño de etiqueta y SVG','Calculadora de concentración'],it:['Dimensioni etichette e SVG','Calcolatore di concentrazione'],nl:['Etiketformaat en SVG','Concentratiecalculator'],da:['Etiketstørrelse og SVG','Koncentrationsberegner'],sv:['Etikettstorlek och SVG','Koncentrationsräknare'],nb:['Etikettstørrelse og SVG','Konsentrasjonskalkulator'],fi:['Etikettikoko ja SVG','Pitoisuuslaskuri'],'pt-PT':['Tamanho da etiqueta e SVG','Calculadora de concentração']}
+dict['Label size & SVG tool']=tools26[lang][0]
+dict['Lab concentration calculator']=tools26[lang][1]
 function translate(node){
  if(!node.parentElement||node.parentElement.closest('script,style,#locale25,code'))return
  const key=node.nodeValue.trim().replace(/^[←] | [→↗↓↑]$/g,'')
@@ -174,4 +177,38 @@ const film=document.querySelector('.film18')
 if(film){film.querySelector('h1').textContent=lead[lang][0];film.querySelector('p').textContent=lead[lang][1]}
 for(const input of document.querySelectorAll('input[placeholder]'))if(dict[input.placeholder])input.placeholder=dict[input.placeholder]
 new MutationObserver(changes=>{for(const r of changes)for(const el of r.addedNodes)walk(el)}).observe(document.body,{childList:true,subtree:true})
+})()
+
+;(()=>{
+const lab=document.querySelector('#size26'),calc=document.querySelector('#calc26')
+const cn=document.documentElement.lang==='zh-CN',fmt=n=>Number(n.toPrecision(8)).toString()
+if(lab){
+ const [w,h]=lab.querySelectorAll('input'),unit=lab.querySelector('select'),link=lab.querySelector('#save26'),art=lab.querySelector('#art26'),message=lab.querySelector('p'),presets=[...lab.querySelectorAll('button')]
+ let x=40,y=20,href=''
+ const scale=()=>unit.value==='mm'?1:25.4
+ function draw(){
+ if(href)URL.revokeObjectURL(href)
+ for(const b of presets)b.setAttribute('aria-pressed',String(x===+b.dataset.w&&y===+b.dataset.h))
+ if(![x,y].every(t=>t>=3&&t<=1000)){message.textContent=cn?'尺寸范围为 3 至 1000 毫米。':'Use 3–1000 mm per side.';art.replaceChildren();link.removeAttribute('href');link.hidden=true;return}
+ link.hidden=false
+ const xml='<svg xmlns="http://www.w3.org/2000/svg" width="'+x+'mm" height="'+y+'mm" viewBox="0 0 '+x+' '+y+'"><rect id="trim" width="'+x+'" height="'+y+'" fill="none" stroke="#17372b" stroke-width=".25"/><rect id="inset" x="1" y="1" width="'+(x-2)+'" height="'+(y-2)+'" fill="none" stroke="#b97329" stroke-width=".14" stroke-dasharray=".8 .5"/></svg>'
+ art.innerHTML=xml;message.textContent=fmt(x/scale())+' × '+fmt(y/scale())+' '+unit.value
+ href=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));link.href=href;link.download=location.hostname+'-label-'+x+'x'+y+'mm.svg'
+ }
+ function fields(){w.value=x?fmt(x/scale()):'';h.value=y?fmt(y/scale()):'';draw()}
+ for(const b of presets)b.onclick=()=>{x=+b.dataset.w;y=+b.dataset.h;fields()}
+ unit.onchange=fields
+ w.oninput=()=>{x=Number((+w.value*scale()).toFixed(5));draw()}
+ h.oninput=()=>{y=Number((+h.value*scale()).toFixed(5));draw()}
+ fields()
+}
+if(calc){
+ const [m,v]=calc.querySelectorAll('input'),[mu,vu]=calc.querySelectorAll('select'),result=calc.querySelector('h2'),note=calc.querySelector('p')
+ function compute(){
+ const c=(m.valueAsNumber*+mu.value)/(v.valueAsNumber*+vu.value)
+ if(!m.value||!v.value||m.valueAsNumber<0||v.valueAsNumber<=0||!Number.isFinite(c*1000)){result.textContent='—';note.textContent=cn?'输入非负质量和大于零的体积。':'Enter a nonnegative mass and a positive volume.';return}
+ result.textContent=fmt(c)+' mg/mL';note.textContent=fmt(c)+' g/L · '+fmt(c*1000)+' µg/mL'
+ }
+ calc.oninput=calc.onchange=compute;calc.querySelector('button').onclick=()=>{m.value=v.value='';mu.selectedIndex=vu.selectedIndex=0;compute();m.focus()};compute()
+}
 })()
