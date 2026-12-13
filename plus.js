@@ -52,7 +52,7 @@ if(hero||picture){
 }
 if($('#faq'))$('#faq').oninput=e=>{let n=0;for(let x of $$('details')){x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase());if(!x.hidden)n++}$('#faqCount').textContent=n+' / '+$$('details').length}
 if($('#mail'))$('#mail').onsubmit=e=>{e.preventDefault();let [topic,lot,msg]=e.target.elements;location.href='mailto:christinelee7147594168@gmail.com?subject='+encodeURIComponent(topic.value+' · '+location.hostname)+'&body='+encodeURIComponent(lot.value+'\n'+msg.value)}
-const dock=el('div',null,'dock');for(let [t,u] of [['Home','index'],['Catalog','catalog'],['COA','reports'],['My list','saved'],['Contact','contact']])dock.append(link(t,u+'.html'))
+const dock=el('div',null,'dock');for(let [t,u] of [['Home','index'],['Catalog','catalog'],['Gallery','gallery'],['COA','reports'],['My list','saved'],['Contact','contact']])dock.append(link(t,u+'.html'))
 document.body.append(dock,link('WhatsApp ↗','https://wa.me/447344068989','floatwa'))
 $('.strip .row').append(btn(cn?'English':'简体中文',()=>{state.zh=!cn;store();location.reload()},'lang'))
 update()
