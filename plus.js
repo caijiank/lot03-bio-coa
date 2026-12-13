@@ -58,3 +58,35 @@ $('.strip .row').append(btn(cn?'English':'简体中文',()=>{state.zh=!cn;store(
 update()
 if(cn){document.documentElement.lang='zh-CN';const dictionary=window.translations||{};let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(['SCRIPT','STYLE'].includes(node.parentElement.tagName))continue;let v=node.nodeValue.trim();if(node.parentElement.tagName==='OPTION')continue;let key=v.replace(/^[←] | [→↗↓]$/g,'');if(Object.hasOwn(dictionary,key))node.nodeValue=node.nodeValue.replace(key,dictionary[key]);else node.nodeValue=node.nodeValue.replace('Reference site · No sales','资料站 · 不销售').replace('Original site:','原站：').replace('Independent archive','独立资料库').replace(' enquiries ·',' 咨询 ·').replace('Documents:','报告数：').replace('Distinct lots:','批次数：').replace(/(\d+) reports?/,'$1 份报告')}for(let a of $$('input[placeholder]'))a.placeholder=a.id==='faq'?'搜索常见问题':'搜索产品名称或批号';for(let sel of $$('select'))if(sel.closest('.tools'))sel.options[0].textContent='全部分类'}
 })()
+;(()=>{
+const grid=document.querySelector('#media')
+if(!grid)return
+const cn=document.documentElement.lang==='zh-CN',input=grid.querySelector('input'),buttons=[...grid.querySelectorAll('[data-view]')],tiles=[...grid.querySelectorAll('.tile')],viewer=document.querySelector('dialog')
+let visible=tiles,pos=0,kind='All'
+if(cn)input.placeholder='按品名或英文关键词搜索图片'
+function filter(){
+ let match=input.value.trim().toLowerCase()
+ visible=tiles.filter(x=>{x.hidden=!(kind==='All'||x.dataset.kind===kind)||!(x.innerText+' '+x.querySelector('img').alt).toLowerCase().includes(match);return !x.hidden})
+ document.querySelector('#found').textContent=visible.length?visible.length+' / '+tiles.length:(cn?'无匹配图片，请更换关键词或分类。':'No matches. Try another keyword or category.')
+}
+buttons.forEach(b=>b.onclick=()=>{kind=b.dataset.view;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()})
+input.oninput=filter
+function paint(delta){
+ pos=(pos+delta+visible.length)%visible.length
+ const source=visible[pos].querySelector('img'),photo=viewer.querySelector('img')
+ photo.classList.remove('zoom');photo.src=source.src;photo.alt=source.alt
+ viewer.querySelector('b').textContent=source.alt
+ viewer.querySelector('small').textContent='Certus Peptides · '+(pos+1)+' / '+visible.length
+ viewer.querySelector('.zoomarea').scrollTop=0
+}
+for(const x of tiles)x.onclick=()=>{
+ pos=visible.indexOf(x)
+ viewer.innerHTML='<div class="row"><b></b><button type="button">×</button></div><div class="zoomarea"><img alt=""></div><div class="row"><button type="button">←</button><small></small><button type="button">→</button></div>'
+ const [close,left,right]=viewer.querySelectorAll('button')
+ close.ariaLabel=cn?'关闭':'Close';left.ariaLabel=cn?'上一张':'Previous';right.ariaLabel=cn?'下一张':'Next'
+ close.onclick=()=>viewer.close();left.onclick=()=>paint(-1);right.onclick=()=>paint(1)
+ viewer.querySelector('img').onclick=e=>e.target.classList.toggle('zoom')
+ viewer.onkeydown=e=>{if(e.key==='ArrowLeft')paint(-1);if(e.key==='ArrowRight')paint(1)}
+ paint(0);viewer.showModal()
+}
+})()
