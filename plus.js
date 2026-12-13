@@ -125,6 +125,29 @@ measure()
 if(window.ResizeObserver)new ResizeObserver(measure).observe(bar)
 else window.addEventListener('resize',measure)
 })()
+;(()=>{
+const input=document.querySelector('#search34')
+if(!input)return
+const rows=[...document.querySelectorAll('.rows34 li')],more=document.querySelector('#more34'),count=document.querySelector('#count34')
+let limit=8
+function render(){
+ const term=input.value.trim().toLowerCase()
+ let matches=0
+ for(const row of rows)row.hidden=!row.textContent.toLowerCase().includes(term)||++matches>limit
+ more.hidden=matches<=limit
+ count.textContent=Math.min(matches,limit)+' / '+matches
+}
+input.oninput=()=>{limit=8;render()};more.onclick=()=>{limit+=12;render()};render()
+})()
+;(()=>{
+const f=document.querySelector('#briefForm34')
+if(!f)return
+f.onsubmit=e=>{
+ e.preventDefault()
+ const body=[...f.querySelectorAll('label')].map(l=>{const x=l.querySelector('input,textarea');return x.type==='checkbox'?l.innerText.trim():l.querySelector('span').textContent+': '+x.value.trim()}).join('\n')
+ location.href='mailto:christinelee7147594168@gmail.com?subject='+encodeURIComponent(location.hostname+' | Quote')+'&body='+encodeURIComponent(body)
+}
+})()
 
 ;(()=>{
 const picker=document.querySelector('#locale25'),menu=document.querySelector('.more27')
