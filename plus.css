@@ -98,3 +98,11 @@ header.stack29 .end25 .btn{font-size:13px;padding:10px}
 @media(max-width:570px){header.stack29 .end25>.btn{display:none}header.stack29 .more27 .quote29{display:flex}}
 @media(min-width:571px){header .main25 .more27 .quote29{display:none}}
 @media(max-width:365px){header.stack29 .main25>a,header.stack29 .main25 summary{font-size:12px}}
+main article.post18{display:block;max-width:740px;margin:36px auto 56px;overflow-wrap:break-word;word-break:normal}
+.post18 h1{font-size:clamp(32px,4vw,52px);line-height:1.15;margin:14px 0 24px}
+.post18 h2{line-height:1.35;margin:0 0 18px}
+.post18 p{max-width:none;font-size:17px;line-height:1.8;margin:18px 0}
+.post18 .actions{border-top:1px solid var(--line);padding-top:20px}
+html[lang="zh-CN"] .post18{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+html[lang="zh-CN"] .post18 :is(h1,h2,p){font-family:inherit;letter-spacing:normal}
+@media(max-width:720px){main article.post18{margin-top:20px}.post18 h2{font-size:21px}.post18 p{font-size:16px}}

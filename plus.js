@@ -53,7 +53,7 @@ if(hero||picture){
 if($('#faq'))$('#faq').oninput=e=>{let n=0;for(let x of $$('details')){x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase());if(!x.hidden)n++}$('#faqCount').textContent=n+' / '+$$('details').length}
 if($('#mail'))$('#mail').onsubmit=e=>{e.preventDefault();let [topic,lot,msg]=e.target.elements;location.href='mailto:christinelee7147594168@gmail.com?subject='+encodeURIComponent(topic.value+' · '+location.hostname)+'&body='+encodeURIComponent(lot.value+'\n'+msg.value)}
 const dock=el('div',null,'dock');for(let [t,u] of [['Home','index'],['Catalog','catalog'],['Gallery','gallery'],['COA','reports'],['My list','saved'],['Contact','contact']])dock.append(link(t,u+'.html'))
-document.body.append(dock,link('WhatsApp','contact.html#whatsapp','floatwa'))
+document.body.append(dock,link('Let’s talk','contact.html#whatsapp','floatwa'))
 const copywa=$('#copywa')
 if(copywa)copywa.onclick=async()=>{try{await navigator.clipboard.writeText('+447344068989');copywa.textContent=tr('Copied','已复制')}catch{copywa.textContent='+447344068989'}}
 
@@ -174,6 +174,7 @@ dict['Catalog materials are for laboratory research only. Not for human consumpt
 const tools26={de:['Etikettenmaße & SVG','Konzentrationsrechner'],fr:['Dimensions et modèle SVG','Calculateur de concentration'],es:['Tamaño de etiqueta y SVG','Calculadora de concentración'],it:['Dimensioni etichette e SVG','Calcolatore di concentrazione'],nl:['Etiketformaat en SVG','Concentratiecalculator'],da:['Etiketstørrelse og SVG','Koncentrationsberegner'],sv:['Etikettstorlek och SVG','Koncentrationsräknare'],nb:['Etikettstørrelse og SVG','Konsentrasjonskalkulator'],fi:['Etikettikoko ja SVG','Pitoisuuslaskuri'],'pt-PT':['Tamanho da etiqueta e SVG','Calculadora de concentração']}
 dict['Label size & SVG tool']=tools26[lang][0]
 dict['Lab concentration calculator']=tools26[lang][1]
+dict['Let’s talk']={de:'Sprechen wir',nl:'Neem contact op',fr:'Parlons-en',it:'Parliamone',es:'Hablemos',fi:'Jutellaan',nb:'La oss snakke',sv:'Vi pratar',da:'Lad os tale','pt-PT':'Vamos conversar'}[lang]
 function translate(node){
  if(!node.parentElement||node.parentElement.closest('script,style,#locale25,code'))return
  const key=node.nodeValue.trim().replace(/^[←] | [→↗↓↑]$/g,'')
