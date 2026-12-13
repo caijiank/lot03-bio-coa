@@ -59,10 +59,10 @@ header.compact27.opened27 .main25{display:block;position:absolute;inset:100% 0 a
 .compact27 .main25>details>.list26{position:static;width:100%;max-height:none;box-shadow:none;border:0;padding:0 0 6px;overflow:visible}
 .compact27 .main25 .list26 a{padding:12px 14px;min-height:49px;border-bottom:1px solid #0001}
 .compact27 .main25 details[open]>summary{background:var(--soft);border-radius:9px}
-@media(max-width:720px){body .floatwa{display:none}body header .brand{font-size:clamp(16px,5vw,21px);gap:6px}body header .brand svg{width:27px;height:27px}header .end25{gap:6px}.locale27{min-width:49px}.film18 .short25{display:none}.film18{padding:36px 7% 84px}.film18 h1{font-size:clamp(32px,9vw,42px)}.film18 .actions a{display:block;width:100%;text-align:center}.film18 aside{right:6%}.dock a{font-size:12px;font-weight:700}}
+@media(max-width:720px){body header .brand{font-size:clamp(16px,5vw,21px);gap:6px}body header .brand svg{width:27px;height:27px}header .end25{gap:6px}.locale27{min-width:49px}.film18 .short25{display:none}.film18{padding:36px 7% 84px}.film18 h1{font-size:clamp(32px,9vw,42px)}.film18 .actions a{display:block;width:100%;text-align:center}.film18 aside{right:6%}.dock a{font-size:12px;font-weight:700}}
 header.compact27.opened27 .main25:has(.drop25[open]){padding-bottom:max(44px,calc(100dvh - 715px))}
 header.compact27.opened27 .main25:has(.more27[open]){padding-bottom:max(24px,calc(100dvh - 545px))}
-@media(max-width:1210px){.floatwa{display:none}}
+
 body header{justify-content:flex-end}
 body header .brand{margin-right:auto;gap:10px}
 body header .brand svg{width:48px;height:48px;flex:none}
@@ -106,3 +106,7 @@ main article.post18{display:block;max-width:740px;margin:36px auto 56px;overflow
 html[lang="zh-CN"] .post18{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 html[lang="zh-CN"] .post18 :is(h1,h2,p){font-family:inherit;letter-spacing:normal}
 @media(max-width:720px){main article.post18{margin-top:20px}.post18 h2{font-size:21px}.post18 p{font-size:16px}}
+
+body .floatwa{display:inline-flex;align-items:center;gap:7px;z-index:8;bottom:18px;right:16px;line-height:1.25;min-height:44px;padding:10px 15px}
+.floatwa svg{width:20px;height:20px}
+@media(max-width:720px){body .floatwa{right:10px;bottom:calc(var(--dock-height,44px) + 10px);font-size:13px;min-height:40px;padding:9px 12px}body .consent{bottom:calc(var(--dock-height,44px) + 60px);max-height:55dvh;overflow:auto}}

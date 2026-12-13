@@ -53,7 +53,10 @@ if(hero||picture){
 if($('#faq'))$('#faq').oninput=e=>{let n=0;for(let x of $$('details')){x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase());if(!x.hidden)n++}$('#faqCount').textContent=n+' / '+$$('details').length}
 if($('#mail'))$('#mail').onsubmit=e=>{e.preventDefault();let [topic,lot,msg]=e.target.elements;location.href='mailto:christinelee7147594168@gmail.com?subject='+encodeURIComponent(topic.value+' · '+location.hostname)+'&body='+encodeURIComponent(lot.value+'\n'+msg.value)}
 const dock=el('div',null,'dock');for(let [t,u] of [['Home','index'],['Catalog','catalog'],['Gallery','gallery'],['COA','reports'],['My list','saved'],['Contact','contact']])dock.append(link(t,u+'.html'))
-document.body.append(dock,link('Let’s talk','contact.html#whatsapp','floatwa'))
+const talk=link('Let’s talk','contact.html#whatsapp','floatwa')
+talk.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.4-5A9 9 0 1 1 21 11.5Z"/><path d="M7.5 11.5h1m3 0h1m3 0h1"/></svg>')
+document.body.append(dock,talk)
+if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--dock-height',dock.offsetHeight+'px')).observe(dock)
 const copywa=$('#copywa')
 if(copywa)copywa.onclick=async()=>{try{await navigator.clipboard.writeText('+447344068989');copywa.textContent=tr('Copied','已复制')}catch{copywa.textContent='+447344068989'}}
 
