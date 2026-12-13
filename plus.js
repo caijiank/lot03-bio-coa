@@ -38,7 +38,7 @@ for(let article of $$('article[data-lot]')){
  if(r.id)ex.append(el('span',r.id))
  if(r.purity)ex.append(el('span',tr('Source purity: ','来源纯度：')+r.purity))
  ex.append(el('span',r.match?tr('Lot text found · verify original','已找到批号文字 · 请核对原件'):tr('Lot requires manual review','批号需人工核对'),r.match?'':'flag'))
- if(r.lab==='BTLabs')ex.append(link(tr('BTLabs verification ↗','BTLabs 核验 ↗'),'https://verify.btlabtesting.com/'))
+ if(r.lab==='BTLabs')ex.append(link(tr('Reading a COA','阅读检测报告'),'quality.html'))
  article.dataset.extra=[r.id,r.lab,r.lot].join(' ');article.append(ex)
 }
 if(document.querySelector('output'))document.querySelector('.tools input').dispatchEvent(new Event('input',{bubbles:true}));
@@ -53,7 +53,9 @@ if(hero||picture){
 if($('#faq'))$('#faq').oninput=e=>{let n=0;for(let x of $$('details')){x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase());if(!x.hidden)n++}$('#faqCount').textContent=n+' / '+$$('details').length}
 if($('#mail'))$('#mail').onsubmit=e=>{e.preventDefault();let [topic,lot,msg]=e.target.elements;location.href='mailto:christinelee7147594168@gmail.com?subject='+encodeURIComponent(topic.value+' · '+location.hostname)+'&body='+encodeURIComponent(lot.value+'\n'+msg.value)}
 const dock=el('div',null,'dock');for(let [t,u] of [['Home','index'],['Catalog','catalog'],['Gallery','gallery'],['COA','reports'],['My list','saved'],['Contact','contact']])dock.append(link(t,u+'.html'))
-document.body.append(dock,link('WhatsApp ↗','https://wa.me/447344068989','floatwa'))
+document.body.append(dock,link('WhatsApp','contact.html#whatsapp','floatwa'))
+const copywa=$('#copywa')
+if(copywa)copywa.onclick=async()=>{try{await navigator.clipboard.writeText('+447344068989');copywa.textContent=tr('Copied','已复制')}catch{copywa.textContent='+447344068989'}}
 $('header nav').append(btn(cn?'English':'简体中文',()=>{state.zh=!cn;store();location.reload()},'lang'))
 update()
 if(cn){document.documentElement.lang='zh-CN';const dictionary=window.translations||{};let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(['SCRIPT','STYLE'].includes(node.parentElement.tagName))continue;let v=node.nodeValue.trim();if(node.parentElement.tagName==='OPTION')continue;let key=v.replace(/^[←] | [→↗↓]$/g,'');if(Object.hasOwn(dictionary,key))node.nodeValue=node.nodeValue.replace(key,dictionary[key]);else node.nodeValue=node.nodeValue.replace('Reference site · No sales','资料站 · 不销售').replace('Original site:','原站：').replace('Independent archive','独立资料库').replace(' enquiries ·',' 咨询 ·').replace('Documents:','报告数：').replace('Distinct lots:','批次数：').replace(/(\d+) reports?/,'$1 份报告')}for(let a of $$('input[placeholder]'))a.placeholder=a.id==='faq'?'搜索常见问题':'搜索产品名称或批号';for(let sel of $$('select'))if(sel.closest('.tools'))sel.options[0].textContent='全部分类'}
@@ -75,8 +77,8 @@ function paint(delta){
  pos=(pos+delta+visible.length)%visible.length
  const source=visible[pos].querySelector('img'),photo=viewer.querySelector('img')
  photo.classList.remove('zoom');photo.src=source.src;photo.alt=source.alt
- viewer.querySelector('b').textContent=source.alt
- viewer.querySelector('small').textContent='Certus Peptides · '+(pos+1)+' / '+visible.length
+ viewer.querySelector('b').textContent=visible[pos].querySelector('b').textContent
+ viewer.querySelector('small').textContent=grid.dataset.site+' · '+(pos+1)+' / '+visible.length
  viewer.querySelector('.zoomarea').scrollTop=0
 }
 for(const x of tiles)x.onclick=()=>{
