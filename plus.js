@@ -107,6 +107,14 @@ b.onclick=()=>v.paused?play():v.pause()
 v.onplay=v.onpause=paint;paint()
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
 })()
+;(()=>{
+const bar=document.querySelector('.sticky32')
+if(!bar)return
+const measure=()=>document.documentElement.style.setProperty('--head32',bar.offsetHeight+'px')
+measure()
+if(window.ResizeObserver)new ResizeObserver(measure).observe(bar)
+else window.addEventListener('resize',measure)
+})()
 
 ;(()=>{
 const picker=document.querySelector('#locale25'),menu=document.querySelector('.more27')

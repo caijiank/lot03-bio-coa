@@ -110,3 +110,7 @@ html[lang="zh-CN"] .post18 :is(h1,h2,p){font-family:inherit;letter-spacing:norma
 body .floatwa{display:inline-flex;align-items:center;gap:7px;z-index:8;bottom:18px;right:16px;line-height:1.25;min-height:44px;padding:10px 15px}
 .floatwa svg{width:20px;height:20px}
 @media(max-width:720px){body .floatwa{right:10px;bottom:calc(var(--dock-height,44px) + 10px);font-size:13px;min-height:40px;padding:9px 12px}body .consent{bottom:calc(var(--dock-height,44px) + 60px);max-height:55dvh;overflow:auto}}
+.sticky32{position:sticky;top:0;z-index:35;background:var(--paper);box-shadow:0 1px 0 var(--line)}
+html{scroll-padding-top:calc(var(--head32,158px) + 12px);scroll-padding-bottom:calc(var(--dock-height,0px) + 12px)}
+.sticky32 header .main25 .more27>.list26{max-height:min(540px,calc(100dvh - var(--head32,158px) - var(--dock-height,0px) - 16px))}
+@media(max-height:520px){body .sticky32 header.stack29{padding:4px 0;row-gap:2px}.sticky32 header.stack29 .main25{padding-top:2px}.sticky32 header.stack29 .main25>a,.sticky32 header.stack29 summary{padding:2px 0;min-height:29px}}
