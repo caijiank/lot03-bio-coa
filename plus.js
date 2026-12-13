@@ -79,11 +79,13 @@ function paint(delta){
  photo.classList.remove('zoom');photo.src=source.src;photo.alt=source.alt
  viewer.querySelector('b').textContent=visible[pos].querySelector('b').textContent
  viewer.querySelector('small').textContent=grid.dataset.site+' · '+(pos+1)+' / '+visible.length
+ viewer.querySelector('.open21').href=visible[pos].dataset.record
  viewer.querySelector('.zoomarea').scrollTop=0
 }
 for(const x of tiles)x.onclick=()=>{
  pos=visible.indexOf(x)
  viewer.innerHTML='<div class="row"><b></b><button type="button">×</button></div><div class="zoomarea"><img alt=""></div><div class="row"><button type="button">←</button><small></small><button type="button">→</button></div>'
+ const detail=document.createElement("a");detail.className="btn open21";detail.textContent=cn?"查看产品详情 →":"View product →";viewer.append(detail)
  const [close,left,right]=viewer.querySelectorAll('button')
  close.ariaLabel=cn?'关闭':'Close';left.ariaLabel=cn?'上一张':'Previous';right.ariaLabel=cn?'下一张':'Next'
  close.onclick=()=>viewer.close();left.onclick=()=>paint(-1);right.onclick=()=>paint(1)
