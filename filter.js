@@ -7,7 +7,7 @@ if(box){
  function render(){
  let n=0
  for(const row of all){
- row.hidden=!(row.textContent+' '+row.dataset.lot).toLowerCase().includes(q.value.trim().toLowerCase())||!!tag.value&&!row.dataset.tag.split('|').includes(tag.value)
+ row.hidden=!(row.textContent+' '+row.dataset.lot+' '+(row.closest('main')&&row.dataset.extra||'')).toLowerCase().includes(q.value.trim().toLowerCase())||!!tag.value&&!row.dataset.tag.split('|').includes(tag.value)
  if(!row.hidden)n++
  }
  let zh=false

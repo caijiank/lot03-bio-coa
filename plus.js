@@ -39,8 +39,9 @@ for(let article of $$('article[data-lot]')){
  if(r.purity)ex.append(el('span',tr('Source purity: ','来源纯度：')+r.purity))
  ex.append(el('span',r.match?tr('Lot text found · verify original','已找到批号文字 · 请核对原件'):tr('Lot requires manual review','批号需人工核对'),r.match?'':'flag'))
  if(r.lab==='BTLabs')ex.append(link(tr('BTLabs verification ↗','BTLabs 核验 ↗'),'https://verify.btlabtesting.com/'))
- article.append(ex)
+ article.dataset.extra=[r.id,r.lab,r.lot].join(' ');article.append(ex)
 }
+if(document.querySelector('output'))document.querySelector('.tools input').dispatchEvent(new Event('input',{bubbles:true}));
 const hero=$('.hero img'),picture=$('.product img')
 function zoom(img){pop(img.alt);let area=el('div',null,'zoomarea'),photo=img.cloneNode();photo.onclick=()=>photo.classList.toggle('zoom');area.append(photo);modal.append(area)}
 if(hero||picture){
