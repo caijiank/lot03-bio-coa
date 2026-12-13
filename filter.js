@@ -10,7 +10,9 @@ if(box){
  row.hidden=!(row.textContent+' '+row.dataset.lot).toLowerCase().includes(q.value.trim().toLowerCase())||!!tag.value&&!row.dataset.tag.split('|').includes(tag.value)
  if(!row.hidden)n++
  }
- box.textContent=n?n+' of '+all.length+' results':'No matches. Check the lot number or reset the filters.'
+ let zh=false
+ try{zh=JSON.parse(localStorage.getItem('archive-'+document.body.className)||'{}').zh}catch{}
+ box.textContent=zh?(n?'显示 '+n+' / '+all.length+' 条':'未找到匹配条目，请核对批号或重置条件。'):n?n+' of '+all.length+' results':'No matches. Check the lot number or reset the filters.'
  const url=new URL(location.href)
  for(const [key,val] of [['q',q.value],['group',tag.value]])val?url.searchParams.set(key,val):url.searchParams.delete(key)
  if(location.protocol==='https:')history.replaceState(null,'',url)

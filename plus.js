@@ -32,7 +32,7 @@ for(let input of $$('.tools input'))input.setAttribute('list','lookup')
 if(current){action($('#save'),'saved',current);action($('#compare'),'compare',current)}
 if(file==='catalog.html')for(let a of $$('a.card')){let r=by.find(x=>x.url===a.getAttribute('href'));if(!r)continue;let div=el('div');a.before(div);div.append(a,controls(r));div.hidden=a.hidden;new MutationObserver(()=>div.hidden=a.hidden).observe(a,{attributes:true,attributeFilter:['hidden']})}
 for(let article of $$('article[data-lot]')){
- let r=data.find(x=>x.pdf===article.querySelector('a:last-child').getAttribute('href'));if(!r)continue
+ let r=data.find(x=>x.lot===article.dataset.lot&&x.pdf===article.querySelector('a:last-child').getAttribute('href'));if(!r)continue
  let ex=el('div',null,'reportsExtra');ex.append(btn(tr('Preview PDF','预览 PDF'),()=>preview(r)))
  if(r.lab)ex.append(el('span',r.lab))
  if(r.id)ex.append(el('span',r.id))
