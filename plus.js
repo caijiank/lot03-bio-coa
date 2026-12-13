@@ -113,8 +113,20 @@ function read(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{ret
 const state=read(),lang=new URLSearchParams(location.search).get('lang')||state.locale|| (state.zh?'zh-CN':'en-US')
 picker.value=lang
 picker.onchange=()=>{try{localStorage.setItem(key,JSON.stringify({...read(),locale:picker.value,zh:picker.value==='zh-CN'}));location.reload()}catch{location.search='?lang='+picker.value}}
-document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
+const toggle=document.querySelector('#toggle27'),head=toggle.closest('header'),groups=[...head.querySelectorAll('details')],narrow=matchMedia('(max-width:1210px)')
+picker.previousElementSibling.textContent=lang.startsWith('en')?(lang==='en-US'?'EN':'UK'):lang.split('-')[0].toUpperCase()
+function shut(){toggle.setAttribute('aria-expanded','false');head.classList.remove('opened27');groups.forEach(g=>g.open=false)}
+function compact(){shut();head.classList.remove('compact27');if(narrow.matches||head.scrollWidth>head.clientWidth+1)head.classList.add('compact27')}
+toggle.onclick=()=>{if(head.classList.contains('opened27'))shut();else{head.classList.add('opened27');toggle.setAttribute('aria-expanded','true');head.querySelector('nav').scrollTop=0;head.querySelector('nav a').focus({preventScroll:true})}}
+groups.forEach(g=>g.addEventListener('toggle',()=>{if(g.open){groups.forEach(h=>{if(h!==g)h.open=false});if(head.classList.contains('compact27')){const nav=head.querySelector('nav');nav.scrollTop+=g.getBoundingClientRect().top-nav.getBoundingClientRect().top}}}))
+document.addEventListener('click',e=>{if(!head.contains(e.target)||e.target.closest('a,select'))shut()})
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const g=groups.find(x=>x.open);if(g){g.open=false;g.querySelector('summary').focus()}else if(head.classList.contains('opened27')){shut();toggle.focus()}})
+head.addEventListener('focusout',e=>{if(e.relatedTarget&&!head.contains(e.relatedTarget))shut()})
+let lastWidth=innerWidth
+window.addEventListener('resize',()=>{if(innerWidth!==lastWidth){lastWidth=innerWidth;compact()}})
+compact();requestAnimationFrame(compact)
+const moreLabels={de:'Mehr',fr:'Plus',it:'Altro',es:'Más',nl:'Meer',fi:'Lisää',sv:'Mer',da:'Mere',nb:'Mer','pt-PT':'Mais','zh-CN':'更多'}
+if(moreLabels[lang])head.querySelector('.more27 summary').textContent=moreLabels[lang]
 document.documentElement.lang=lang
 if(lang==='zh-CN'||lang==='en-US')return
 const data={
