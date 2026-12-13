@@ -11,7 +11,7 @@ if(box){
  if(!row.hidden)n++
  }
  let zh=false
- try{zh=JSON.parse(localStorage.getItem('archive-'+document.body.className)||'{}').zh}catch{}
+ zh=window.pageLang38==='zh-CN'
  box.textContent=zh?(n?'显示 '+n+' / '+all.length+' 条':'未找到匹配条目，请核对批号或重置条件。'):n?n+' of '+all.length+' results':'No matches. Check the lot number or reset the filters.'
  const url=new URL(location.href)
  for(const [key,val] of [['q',q.value],['group',tag.value]])val?url.searchParams.set(key,val):url.searchParams.delete(key)
