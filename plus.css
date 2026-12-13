@@ -63,3 +63,21 @@ header.compact27.opened27 .main25{display:block;position:absolute;inset:100% 0 a
 header.compact27.opened27 .main25:has(.drop25[open]){padding-bottom:max(44px,calc(100dvh - 715px))}
 header.compact27.opened27 .main25:has(.more27[open]){padding-bottom:max(24px,calc(100dvh - 545px))}
 @media(max-width:1210px){.floatwa{display:none}}
+body header{justify-content:flex-end}
+body header .brand{margin-right:auto;gap:10px}
+body header .brand svg{width:48px;height:48px;flex:none}
+header:not(.compact27) .main25{justify-content:flex-end}
+header.compact27 .main25>a:not(.mobileQuote27),header.compact27 .main25 summary,header.compact27 .main25 .list26 a{justify-content:flex-end;text-align:right}
+footer .footlinks{gap:2px 16px;margin-bottom:16px;padding-bottom:16px}
+footer .footlinks a,footer .menus22 a,footer .foot21 a{font-size:14px;padding:5px 0;line-height:1.4}
+footer .menus22{margin-block:20px;padding-bottom:16px}
+footer .menus22 h3{font-size:18px;margin-bottom:8px}
+@media(max-width:720px){
+body header .brand svg{width:40px;height:40px}
+body header .brand{gap:6px}
+body .dock{gap:0}
+body .dock a{min-height:44px;font-size:11px;line-height:1.2;padding:2px;overflow-wrap:anywhere}
+footer .footlinks a,footer .menus22 a,footer .foot21 a{font-size:13px;padding:6px 0}
+}
+@media(max-width:350px){body header .brand{font-size:15px;gap:4px}body header .brand svg{width:35px;height:35px}}
+header .main25 .list26 a{justify-content:flex-end;text-align:right}
