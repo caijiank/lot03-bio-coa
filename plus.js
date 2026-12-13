@@ -148,6 +148,19 @@ f.onsubmit=e=>{
  location.href='mailto:christinelee7147594168@gmail.com?subject='+encodeURIComponent(location.hostname+' | Quote')+'&body='+encodeURIComponent(body)
 }
 })()
+;(()=>{
+ const input=document.querySelector('#filter37')
+ if(!input)return
+ const entries=[...document.querySelectorAll('.spec37 section')]
+ const clean=s=>s.toLowerCase().replace(/[\s-]/g,'')
+ function update(){
+ const key=clean(input.value)
+ let count=0
+ for(const item of entries){item.hidden=!clean(item.textContent).includes(key);if(!item.hidden)count++}
+ input.nextElementSibling.textContent=count+' / '+entries.length
+ }
+ input.addEventListener('input',update);update()
+})()
 
 ;(()=>{
 const picker=document.querySelector('#locale25'),menu=document.querySelector('.more27')
