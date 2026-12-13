@@ -92,3 +92,13 @@ for(const x of tiles)x.onclick=()=>{
  paint(0);viewer.showModal()
 }
 })()
+;(()=>{
+const v=document.querySelector('.film18 video'),b=document.querySelector('#play18')
+if(!v)return
+const zh=document.documentElement.lang==='zh-CN'
+function paint(){b.textContent=v.paused?'▶':'Ⅱ';b.setAttribute('aria-label',v.paused?(zh?'播放视频':'Play video'):(zh?'暂停视频':'Pause video'))}
+function play(){v.muted=true;v.play().catch(paint)}
+b.onclick=()=>v.paused?play():v.pause()
+v.onplay=v.onpause=paint;paint()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
+})()
