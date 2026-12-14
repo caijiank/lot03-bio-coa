@@ -218,7 +218,7 @@ function apply(dict){
  function translate(v){
  const raw=v.trim().replace(/\s+/g,' '),key=raw.replace(/(^[←★☆×→ ]+|[→↗↓↑ *]+$)/g,'')
  if(!key)return v
- if(uk)return v.replace(/\b([Cc])atalog(s?)\b/g,'$1atalogue$2').replace(/\b([Cc])olor(s?)\b/g,'$1olour$2').replace(/fulfillment/g,'fulfilment').replace(/organization/g,'organisation').replace(/\bcenter\b/g,'centre').replace(/\blabeling\b/g,'labelling')
+ if(uk)return v.replace(/[A-Za-z]+/g,w=>{const x={"catalog":"catalogue","catalogs":"catalogues","color":"colour","colors":"colours","center":"centre","fulfillment":"fulfilment","organization":"organisation","organizations":"organisations","organize":"organise","organizes":"organises","labeled":"labelled","labeling":"labelling","authorizes":"authorises","lyophilized":"lyophilised","customized":"customised","analyze":"analyse","analyzed":"analysed","analyzing":"analysing","license":"licence"}[w.toLowerCase()];return typeof x!=='string'?w:w[0]===w[0].toUpperCase()?x[0].toUpperCase()+x.slice(1):x})
  let value=own(key)?dict[key]:null
  if(!value){
  if(/^\d{1,2} [A-Za-z]{3,9} \d{4}$/.test(key)){

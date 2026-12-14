@@ -11,7 +11,7 @@ if(lang!=='en-US'&&lang!=='zh-CN'){
  canonical.href=canonical.href+'?lang='+lang
  if(lang!=='en-GB'){
  const js=document.createElement('script')
- js.src='l10n-'+lang+'.js?v=96'
+ js.src='l10n-'+lang+'.js?v=97'
  js.onerror=()=>{document.documentElement.lang='en-US';document.documentElement.dataset.translated='error'}
  document.head.append(js)
  }
