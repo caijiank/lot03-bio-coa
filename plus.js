@@ -394,73 +394,43 @@ if(calc){
 
 
 ;(() => {
-  const base = '/social96';
-  const locale = {
-    en:['Follow the archive editors','Can you spot the lot number mix-up?', 'Watch on Instagram'],
-    de:['Der Archivredaktion folgen','Finden Sie den Fehler in der Chargennummer?', 'Auf Instagram ansehen'],
-    fr:['Suivez la rédaction des archives','Repérez-vous l’erreur dans le numéro de lot ?', 'Voir sur Instagram'],
-    it:['Segui la redazione dell’archivio','Noti l’errore nel numero di lotto?', 'Guarda su Instagram'],
-    nl:['Volg de archiefredactie','Zie je de fout in het lotnummer?', 'Bekijk op Instagram'],
-    pt:['Siga a equipa do arquivo','Consegue detetar o erro no número de lote?', 'Ver no Instagram'],
-    es:['Sigue al equipo del archivo','¿Ves el error en el número de lote?', 'Ver en Instagram'],
-    zh:['关注资料库编辑团队','你发现批号里的两位数字颠倒了吗？','在 Instagram 观看'],
-    sv:['Följ arkivredaktionen','Ser du felet i batchnumret?', 'Se på Instagram'],
-    da:['Følg arkivets redaktion','Kan du finde fejlen i batchnummeret?', 'Se på Instagram'],
-    fi:['Seuraa arkiston toimitusta','Huomaatko virheen eränumerossa?', 'Katso Instagramissa'],
-    no:['Følg arkivredaksjonen','Ser du feilen i partinummeret?', 'Se på Instagram']
-  };
-  function mount() {
-    if (document.getElementById('editor-social96') || /^\/(admin|editor)(?:[./]|$)/.test(location.pathname)) return;
+  // Public profiles. Keep the accessible names available even in the icon-only layout.
+  function mountIcons() {
+    if (document.getElementById('social-icons96') || /^\/(admin|editor)(?:[./]|$)/.test(location.pathname)) return;
     const footer = document.querySelector('body > footer') || document.querySelector('footer');
-    const contact = document.querySelector('body > article');
+    const contact = !footer && document.querySelector('body > article');
     if (!footer && !contact) return;
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = base + '/social.css';
-    document.head.append(link);
-    const section = document.createElement('section');
-    section.id = 'editor-social96';
-    section.translate = false;
-    section.setAttribute('aria-labelledby', 'editor-social-title');
-    const [heading, question, watch] = locale.en;
-      const instagram = 'https://www.instagram.com/hsuchiting/';
-  const linkedin = 'https://www.linkedin.com/in/christine-lee-26392b425/';
-  const linkedinIcon = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="4.2" r="2.25"/><path d="M2.5 8.2h4V21h-4zM9.3 8.2h3.9v1.75C14 8.55 15.4 7.9 17 7.9c3.8 0 4.8 2.4 4.8 5.9V21h-4v-6.4c0-1.65-.1-3.18-2.1-3.18-2.1 0-2.4 1.62-2.4 3.2V21h-4z"/></svg>';
-  const instagramIcon = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
-  const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg>';
-
-    section.innerHTML = `<h2 id="editor-social-title">${heading}</h2>
-        <a class="social-profile" href="${instagram}" target="_blank" rel="noopener noreferrer">
-      <span class="social-symbol social-ig">${instagramIcon}</span>
-      <span>Instagram<small>@hsuchiting</small></span>${arrow}
-    </a>
-    <a class="social-profile" href="${linkedin}" target="_blank" rel="noopener noreferrer">
-      <span class="social-symbol social-in">${linkedinIcon}</span>
-      <span>LinkedIn<small>Christine Lee</small></span>${arrow}
-    </a>
-    <a class="social-profile" href="https://www.tiktok.com/@christinehsu74" target="_blank" rel="noopener noreferrer">
-      <span class="social-symbol social-tiktok"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="#25F4EE" d="M13 3h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.8V16a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3Z"/></svg></span>
-      <span>TikTok<small>@christinehsu74</small></span>${arrow}
-    </a>
-    <a class="social-reel" href="${instagram}reel/DhTG1AmydjO/" target="_blank" rel="noopener noreferrer">
-      <img src="${base}/lot-check.png" width="720" height="1280" loading="lazy" decoding="async" alt="A017 / A071">
-      <span>${question}<small>${watch} ↗</small></span>
-    </a>`;
-
-    const update = () => {
-      const lang = document.documentElement.lang.split('-')[0];
-      const copy = locale[lang] || locale.en;
-      section.querySelector('h2').textContent = copy[0];
-      const caption = section.querySelector('.social-reel > span');
-      caption.firstChild.nodeValue = copy[1];
-      caption.querySelector('small').textContent = copy[2] + ' ↗';
-    };
-    update();
-    new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-    if (footer) footer.before(section);
-    else contact.after(section);
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = '/social96/social.css?v=icons1';
+    document.head.append(sheet);
+    const group = document.createElement('div');
+    group.id = 'social-icons96';
+    group.translate = false;
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Archive editors');
+    group.innerHTML = `
+      <a aria-label="Instagram" href="https://www.instagram.com/hsuchiting/" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.8"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6.2" r="1.25" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a aria-label="LinkedIn" href="https://www.linkedin.com/in/christine-lee-26392b425/" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+          <path fill-rule="evenodd" d="M3.5 1h17A2.5 2.5 0 0 1 23 3.5v17a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 20.5v-17A2.5 2.5 0 0 1 3.5 1ZM4.4 9.3v10.1h3.2V9.3ZM6 4.1a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7Zm4 5.2v10.1h3.1v-5.1c0-1.34.25-2.52 1.87-2.52 1.56 0 1.63 1.28 1.63 2.58v5.04h3.16v-5.7c0-2.75-.6-4.65-3.73-4.65-1.36 0-2.48.7-3 1.62V9.3Z"/>
+        </svg>
+      </a>
+      <a aria-label="TikTok" href="https://www.tiktok.com/@christinehsu74" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.1 1.1h3.66a5.8 5.8 0 0 0 5.5 5.7v3.8a9.48 9.48 0 0 1-5.5-1.83V16A7 7 0 1 1 9.7 9.04l.89.05v3.86a3.17 3.17 0 1 0 2.51 3.1Z"/>
+        </svg>
+      </a>`;
+    const brand = footer?.querySelector('.company-footer-grid > div:first-child, .foot21 > div:first-child');
+    const head = footer?.querySelector('.fb-foot-head, .footbrand');
+    if (brand) brand.append(group);
+    else if (head) head.after(group);
+    else (footer || contact).append(group);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
-  else mount();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountIcons, {once:true});
+  else mountIcons();
 })();
-
