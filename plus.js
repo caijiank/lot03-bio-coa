@@ -392,3 +392,75 @@ if(calc){
  if(!seen)timer=setTimeout(()=>{if(!document.querySelector('dialog[open],input:focus,textarea:focus,select:focus'))show(true,true)},2200);
 })();
 
+
+;(() => {
+  const base = '/social96';
+  const locale = {
+    en:['Follow the archive editors','Can you spot the lot number mix-up?', 'Watch on Instagram'],
+    de:['Der Archivredaktion folgen','Finden Sie den Fehler in der Chargennummer?', 'Auf Instagram ansehen'],
+    fr:['Suivez la rédaction des archives','Repérez-vous l’erreur dans le numéro de lot ?', 'Voir sur Instagram'],
+    it:['Segui la redazione dell’archivio','Noti l’errore nel numero di lotto?', 'Guarda su Instagram'],
+    nl:['Volg de archiefredactie','Zie je de fout in het lotnummer?', 'Bekijk op Instagram'],
+    pt:['Siga a equipa do arquivo','Consegue detetar o erro no número de lote?', 'Ver no Instagram'],
+    es:['Sigue al equipo del archivo','¿Ves el error en el número de lote?', 'Ver en Instagram'],
+    zh:['关注资料库编辑团队','你发现批号里的两位数字颠倒了吗？','在 Instagram 观看'],
+    sv:['Följ arkivredaktionen','Ser du felet i batchnumret?', 'Se på Instagram'],
+    da:['Følg arkivets redaktion','Kan du finde fejlen i batchnummeret?', 'Se på Instagram'],
+    fi:['Seuraa arkiston toimitusta','Huomaatko virheen eränumerossa?', 'Katso Instagramissa'],
+    no:['Følg arkivredaksjonen','Ser du feilen i partinummeret?', 'Se på Instagram']
+  };
+  function mount() {
+    if (document.getElementById('editor-social96') || /^\/(admin|editor)(?:[./]|$)/.test(location.pathname)) return;
+    const footer = document.querySelector('body > footer') || document.querySelector('footer');
+    const contact = document.querySelector('body > article');
+    if (!footer && !contact) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = base + '/social.css';
+    document.head.append(link);
+    const section = document.createElement('section');
+    section.id = 'editor-social96';
+    section.translate = false;
+    section.setAttribute('aria-labelledby', 'editor-social-title');
+    const [heading, question, watch] = locale.en;
+      const instagram = 'https://www.instagram.com/hsuchiting/';
+  const linkedin = 'https://www.linkedin.com/in/christine-lee-26392b425/';
+  const linkedinIcon = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="4.2" r="2.25"/><path d="M2.5 8.2h4V21h-4zM9.3 8.2h3.9v1.75C14 8.55 15.4 7.9 17 7.9c3.8 0 4.8 2.4 4.8 5.9V21h-4v-6.4c0-1.65-.1-3.18-2.1-3.18-2.1 0-2.4 1.62-2.4 3.2V21h-4z"/></svg>';
+  const instagramIcon = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
+  const arrow = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg>';
+
+    section.innerHTML = `<h2 id="editor-social-title">${heading}</h2>
+        <a class="social-profile" href="${instagram}" target="_blank" rel="noopener noreferrer">
+      <span class="social-symbol social-ig">${instagramIcon}</span>
+      <span>Instagram<small>@hsuchiting</small></span>${arrow}
+    </a>
+    <a class="social-profile" href="${linkedin}" target="_blank" rel="noopener noreferrer">
+      <span class="social-symbol social-in">${linkedinIcon}</span>
+      <span>LinkedIn<small>Christine Lee</small></span>${arrow}
+    </a>
+    <a class="social-profile" href="https://www.tiktok.com/@christinehsu74" target="_blank" rel="noopener noreferrer">
+      <span class="social-symbol social-tiktok"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="#25F4EE" d="M13 3h3a5 5 0 0 0 5 5v3a8 8 0 0 1-5-1.8V16a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3Z"/></svg></span>
+      <span>TikTok<small>@christinehsu74</small></span>${arrow}
+    </a>
+    <a class="social-reel" href="${instagram}reel/DhTG1AmydjO/" target="_blank" rel="noopener noreferrer">
+      <img src="${base}/lot-check.png" width="720" height="1280" loading="lazy" decoding="async" alt="A017 / A071">
+      <span>${question}<small>${watch} ↗</small></span>
+    </a>`;
+
+    const update = () => {
+      const lang = document.documentElement.lang.split('-')[0];
+      const copy = locale[lang] || locale.en;
+      section.querySelector('h2').textContent = copy[0];
+      const caption = section.querySelector('.social-reel > span');
+      caption.firstChild.nodeValue = copy[1];
+      caption.querySelector('small').textContent = copy[2] + ' ↗';
+    };
+    update();
+    new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    if (footer) footer.before(section);
+    else contact.after(section);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
+  else mount();
+})();
+
