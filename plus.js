@@ -68,7 +68,7 @@ talk.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true
 document.body.append(dock,talk)
 if(window.ResizeObserver)new ResizeObserver(()=>document.documentElement.style.setProperty('--dock-height',dock.offsetHeight+'px')).observe(dock)
 const copywa=$('#copywa')
-if(copywa)copywa.onclick=async()=>{try{await navigator.clipboard.writeText('+447344068989');copywa.textContent=tr('Copied','已复制')}catch{copywa.textContent='+447344068989'}}
+if(copywa)copywa.onclick=async()=>{try{await navigator.clipboard.writeText('+15054034219');copywa.textContent=tr('Copied','已复制')}catch{copywa.textContent='+15054034219'}}
 
 update()
 if(cn){document.documentElement.lang='zh-CN';const dictionary=window.translations||{};let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(['SCRIPT','STYLE'].includes(node.parentElement.tagName))continue;let v=node.nodeValue.trim();if(node.parentElement.tagName==='OPTION')continue;let key=v.replace(/^[←] | [→↗↓]$/g,'');if(Object.hasOwn(dictionary,key))node.nodeValue=node.nodeValue.replace(key,dictionary[key]);else node.nodeValue=node.nodeValue.replace('Independent archive','独立资料库').replace(' enquiries ·',' 咨询 ·').replace('Documents:','报告数：').replace('Distinct lots:','批次数：').replace(/(\d+) reports?/,'$1 份报告')}for(let a of $$('input[placeholder]'))a.placeholder=a.id==='faq'?'搜索常见问题':'搜索产品名称或批号';for(let sel of $$('select'))if(sel.closest('.tools'))sel.options[0].textContent='全部分类'}
@@ -310,3 +310,85 @@ if(calc){
  calc.oninput=calc.onchange=compute;calc.querySelector('button').onclick=()=>{m.value=v.value='';mu.selectedIndex=vu.selectedIndex=0;compute();m.focus()};compute()
 }
 })()
+;(() => {
+ 'use strict';
+ if (document.getElementById('wa95')) return;
+ const labels={
+ en:['Business','Assistant','Close','Let’s talk','Archive editors only. For product support, contact the original publisher.'],
+ zh:['企业号','助理','关闭','我们谈谈吧','仅联系资料库编辑，产品问题请联系原发布方。'],
+ de:['Geschäftskontakt','Assistenz','Schließen','Kontakt','Nur für die Archivredaktion. Bei Produktfragen wenden Sie sich an den Herausgeber.'],
+ fr:['Entreprise','Assistance','Fermer','Parlons-en','Équipe des archives. Pour les produits, contactez l’éditeur d’origine.'],
+ es:['Empresa','Asistente','Cerrar','Hablemos','Equipo del archivo. Para consultas sobre productos, contacta con el editor original.'],
+ it:['Azienda','Assistente','Chiudi','Parliamone','Redazione dell’archivio. Per i prodotti, contatta l’editore originale.'],
+ nl:['Zakelijk','Assistent','Sluiten','Neem contact op','Archiefredactie. Neem bij productvragen contact op met de oorspronkelijke uitgever.'],
+ pt:['Empresa','Assistente','Fechar','Vamos falar','Equipa do arquivo. Para dúvidas sobre produtos, contacte o editor original.'],
+ sv:['Företag','Assistent','Stäng','Kontakta oss','Arkivredaktionen. Kontakta den ursprungliga utgivaren för produktfrågor.'],
+ da:['Virksomhed','Assistent','Luk','Kontakt os','Arkivredaktionen. Kontakt den oprindelige udgiver ved produktspørgsmål.'],
+ no:['Bedrift','Assistent','Lukk','Kontakt oss','Arkivredaksjonen. Kontakt den opprinnelige utgiveren ved produktspørsmål.'],
+ fi:['Yritys','Avustaja','Sulje','Ota yhteyttä','Arkiston toimitus. Tuotekysymyksissä ota yhteyttä alkuperäiseen julkaisijaan.']
+ };
+ const nums=['15054034219','447344068989'],display=['+1 505 403 4219','+44 7344 068989'];
+ const host=document.createElement('div');
+ host.id='wa95';
+ const phone='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3.3 17.1A10 10 0 1 1 7 20.6L2 22Z"/><path d="M8 7q-1 7 9 10m-8-11 1 4-1 1m9 5-4-2-1 1"/></svg>';
+ const row=n=>'<a class="wa-row" target="_blank" rel="noopener noreferrer" data-chat="'+n+'">'+phone+'<span><b></b><small dir="ltr">'+display[n]+'</small></span><i aria-hidden="true">↗</i></a>';
+ host.innerHTML='<div class="wa-bar"><a data-chat="0" target="_blank" rel="noopener noreferrer">'+phone+'<b></b></a><button type="button" aria-expanded="false" aria-controls="wa-options"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 11l6-6 6 6"/></svg></button></div><div id="wa-options" role="region" hidden><div class="wa-head"><strong>WhatsApp</strong><button type="button">×</button></div><p></p>'+row(0)+row(1)+'</div>';
+ const el=s=>host.querySelector(s),panel=el('#wa-options'),toggle=el('.wa-bar button'),close=el('.wa-head button');
+ const prior=document.querySelector('a.talk[href^="https://wa.me/"]');
+ const context=prior&&new URL(prior.href).searchParams.get('text');
+ function update(){
+   const key=document.documentElement.lang.toLowerCase().split('-')[0],l=labels[key==='nb'?'no':key]||labels.en;
+   const desc=document.querySelector('#fb-purpose,#chat p');
+   el('p').textContent=desc?.textContent||l[4];
+   const contact='WhatsApp · '+l[0];
+   el('.wa-bar b').textContent=l[3];
+   el('.wa-bar a').setAttribute('aria-label',contact+' '+display[0]);
+   toggle.setAttribute('aria-label','WhatsApp · '+l[0]+' / '+l[1]);
+   panel.setAttribute('aria-label','WhatsApp');
+   close.setAttribute('aria-label',l[2]);
+   const source=location.origin+location.pathname;
+   const intro=context||'Hello, I would like to contact the archive editors.';
+   const href=nums.map(n=>'https://wa.me/'+n+'?text='+encodeURIComponent(intro+'\nSource: '+source));
+   host.querySelectorAll('[data-chat]').forEach(a=>{
+     const i=+a.dataset.chat;a.href=href[i];
+     if(a.matches('.wa-row'))a.querySelector('b').textContent=l[i];
+   });
+   document.querySelectorAll('[data-editor-wa]').forEach(a=>{
+     const i=+a.dataset.editorWa;
+     a.textContent='WhatsApp '+l[i]+' · '+display[i]; a.href=href[i];
+   });
+   const old=document.querySelector('#fb-window a');
+   if(old){old.href=href[0];document.querySelector('#fb-window strong').textContent=display[0]}
+   document.querySelectorAll('a.btn[href^="https://wa.me/15054034219"]:not(#chat a):not([data-editor-wa])').forEach(a=>{
+     a.href=href[0];a.textContent=contact+' · '+display[0];a.dataset.editorWa='0';
+     const b=a.cloneNode(false);b.href=href[1];b.dataset.editorWa='1';b.textContent='WhatsApp '+l[1]+' · '+display[1];a.after(document.createTextNode(' '),b);
+   });
+ }
+ document.body.append(host);
+ update();
+ document.documentElement.classList.add('wa95-ready');
+ const key='archive-wa-dismiss-v1';
+ let timer,opener=toggle;
+ function show(open,auto=false){
+   clearTimeout(timer);
+   panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+   if(!auto)try{sessionStorage.setItem(key,'1')}catch{}
+ }
+ function dismiss(){show(false);if(opener.isConnected)opener.focus({preventScroll:true})}
+ toggle.onclick=()=>{opener=toggle;show(panel.hidden)};
+ close.onclick=dismiss;
+ host.addEventListener('click',e=>{if(e.target.closest('a'))show(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)dismiss()});
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('fb-editor-contact button');
+   if(b){e.preventDefault();e.stopPropagation();opener=b;show(true);el('.wa-row').focus({preventScroll:true});return}
+   if(!panel.hidden&&!host.contains(e.target))show(false);
+ },true);
+ document.addEventListener('focusin',e=>{if(!panel.hidden&&!host.contains(e.target))show(false)});
+ new MutationObserver(()=>queueMicrotask(update)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ addEventListener('hashchange',()=>{show(false);update()});
+ let seen=false;
+ try{seen=!!sessionStorage.getItem(key)}catch{}
+ if(!seen)timer=setTimeout(()=>{if(!document.querySelector('dialog[open],input:focus,textarea:focus,select:focus'))show(true,true)},2200);
+})();
+

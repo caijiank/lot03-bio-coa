@@ -104,7 +104,7 @@ function display(i){
    const text=draft();if(!text)return
    const value=encodeURIComponent(text)
    if(email)location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+value
-   else window.open('https://wa.me/447344068989?text='+value,'_blank','noopener,noreferrer')
+   else window.open('https://wa.me/15054034219?text='+value,'_blank','noopener,noreferrer')
    status.textContent=l[15]
   }
   copy.onclick=async()=>{
