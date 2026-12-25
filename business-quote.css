@@ -1,0 +1,7 @@
+.rfq-links{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:18px}
+.rfq-links a:not(.btn){text-decoration:underline;text-underline-offset:4px;font-size:1rem}
+.product .intro .rfq-size{font-size:1rem;overflow-wrap:anywhere}
+.rfq-size b{margin-right:.5rem}
+#batch-records,#briefForm34{scroll-margin-top:8rem}
+.rfq-selected{padding:14px 18px;border-inline-start:4px solid var(--accent);background:var(--soft);overflow-wrap:anywhere}
+.rfq-selected[hidden]{display:none}
