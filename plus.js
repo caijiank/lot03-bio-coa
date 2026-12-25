@@ -429,6 +429,15 @@ if(calc){
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
           <path d="M13.1 1.1h3.66a5.8 5.8 0 0 0 5.5 5.7v3.8a9.48 9.48 0 0 1-5.5-1.83V16A7 7 0 1 1 9.7 9.04l.89.05v3.86a3.17 3.17 0 1 0 2.51 3.1Z"/>
         </svg>
+      </a>
+      <a aria-label="X" href="https://x.com/ChristineTHsu" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M2.1 2h5.95l5.05 6.68L18.9 2h2.25l-7 8.05L22.3 22h-5.92l-5.65-7.74L4 22H1.74l7.92-9.1L2.1 2Zm3.12 1.55 11.98 16.9h2.02L7.25 3.55Z" fill-rule="evenodd"/></svg>
+      </a>
+      <a aria-label="YouTube" href="https://www.youtube.com/channel/UCQnA2F4hgcD6C4utUcFkxgw" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 4C9 4 4.5 4.1 3.2 4.5a3 3 0 0 0-2.1 2.1C.7 8 .65 10 .65 12s.05 4 .45 5.4a3 3 0 0 0 2.1 2.1C4.5 19.9 9 20 12 20s7.5-.1 8.8-.5a3 3 0 0 0 2.1-2.1c.4-1.4.45-3.4.45-5.4s-.05-4-.45-5.4a3 3 0 0 0-2.1-2.1C19.5 4.1 15 4 12 4ZM9.75 8.45v7.1L16 12Z"/></svg>
+      </a>
+      <a aria-label="Email" href="mailto:christinelee7147594168@gmail.com">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="1.9" y="4.4" width="20.2" height="15.2" rx="2.7"/><path d="m2.7 6 8.2 6.4q1.1.9 2.2 0L21.3 6"/></g></svg>
       </a>`;
     const brand = footer?.querySelector('.company-footer-grid > div:first-child, .foot21 > div:first-child');
     const head = footer?.querySelector('.fb-foot-head, .footbrand');
