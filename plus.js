@@ -420,6 +420,11 @@ if(calc){
           <path fill-rule="evenodd" d="M3.5 1h17A2.5 2.5 0 0 1 23 3.5v17a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 20.5v-17A2.5 2.5 0 0 1 3.5 1ZM4.4 9.3v10.1h3.2V9.3ZM6 4.1a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7Zm4 5.2v10.1h3.1v-5.1c0-1.34.25-2.52 1.87-2.52 1.56 0 1.63 1.28 1.63 2.58v5.04h3.16v-5.7c0-2.75-.6-4.65-3.73-4.65-1.36 0-2.48.7-3 1.62V9.3Z"/>
         </svg>
       </a>
+      <a aria-label="Facebook" href="https://www.facebook.com/people/Jiankangshop/61591750444875/" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23 12a11 11 0 1 0-12.72 10.87v-7.69H7.49V12h2.79V9.57c0-2.77 1.64-4.3 4.15-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.39c-1.37 0-1.79.85-1.79 1.72V12h3.05l-.49 3.18h-2.56v7.69A11 11 0 0 0 23 12Z"/>
+        </svg>
+      </a>
       <a aria-label="TikTok" href="https://www.tiktok.com/@christinehsu74" target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
           <path d="M13.1 1.1h3.66a5.8 5.8 0 0 0 5.5 5.7v3.8a9.48 9.48 0 0 1-5.5-1.83V16A7 7 0 1 1 9.7 9.04l.89.05v3.86a3.17 3.17 0 1 0 2.51 3.1Z"/>
