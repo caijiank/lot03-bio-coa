@@ -81,3 +81,5 @@
 #luna .luna-support {display:inline;padding:0;margin:0;background:transparent;font:inherit}
 #luna h2,#luna p {text-align:left;text-transform:none}
 #luna .luna-chat::after,#luna .luna-support::after {content:none}
+
+#luna .luna-chat small{font-family:inherit;letter-spacing:normal;text-transform:none;line-height:1.45;color:#daeeef}

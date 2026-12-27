@@ -461,7 +461,7 @@ if(calc){
     if (!footer && !article) return;
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = files + 'luna-v1.css';
+    sheet.href = files + 'luna-v1.css?v=2';
     document.head.append(sheet);
     let current;
     function update() {
