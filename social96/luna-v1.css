@@ -1,0 +1,83 @@
+#luna {
+  display:grid;
+  grid-template-columns:clamp(104px,10vw,144px) minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(20px,2.4vw,40px);
+  padding:clamp(22px,3vw,44px);
+  margin:clamp(22px,3vw,44px) auto;
+  scroll-margin-top:120px;
+  border:1px solid #cddfe0;
+  border-radius:20px;
+  color:#103847;
+  background:linear-gradient(108deg,#e2f2ef,#f5fafb 72%);
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+#luna img {
+  width:100%;
+  height:auto;
+  border-radius:50%;
+  box-shadow:0 0 0 4px #fff,0 5px 18px #0f3b501e;
+}
+#luna .luna-role {
+  color:#14645e;
+  font-size:.8rem;
+  font-weight:700;
+  letter-spacing:.085em;
+  text-transform:uppercase;
+  line-height:1.45;
+}
+#luna h2 {
+  color:inherit;
+  font-size:clamp(1.65rem,2.35vw,2.25rem);
+  letter-spacing:-.03em;
+  font-weight:750;
+  line-height:1.15;
+  margin:.25rem 0 .5rem;
+}
+#luna p {
+  margin:0;
+  color:#324f5c;
+  max-width:64ch;
+  font-size:1rem;
+  line-height:1.55;
+}
+#luna .luna-chat {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:14px 20px;
+  background:#104757;
+  color:white;
+  border-radius:14px;
+  text-decoration:none;
+  line-height:1.45;
+  font-size:1rem;
+  font-weight:700;
+}
+#luna svg {flex:none;width:24px;height:24px}
+#luna small {display:block;font-size:.875rem;font-weight:500;color:#daeeef}
+#luna .luna-chat:hover {background:#0c605f}
+#luna .luna-support {color:#095d64;text-decoration:underline;text-underline-offset:.18em}
+#luna a:focus-visible {outline:3px solid #156691;outline-offset:4px}
+@media(max-width:960px) {
+  #luna {grid-template-columns:108px minmax(0,1fr);gap:18px 24px}
+  #luna .luna-chat {grid-column:2;justify-self:start}
+}
+@media(max-width:620px) {
+  #luna {grid-template-columns:76px minmax(0,1fr);gap:16px;padding:20px}
+  #luna .luna-copy {display:contents}
+  #luna h2 {font-size:1.45rem;margin-bottom:0}
+  #luna .luna-role {font-size:.71rem;letter-spacing:.05em}
+  #luna p,#luna .luna-chat {grid-column:1/-1;justify-self:stretch}
+  #luna .luna-chat {padding:12px 8px}
+}
+
+#luna {box-sizing:border-box;width:min(1140px,calc(100% - 32px));grid-column:1/-1;flex:none;font-family:system-ui,sans-serif;clear:both}
+#luna * {box-sizing:border-box}
+#luna img {display:block;max-width:100%;aspect-ratio:1;object-fit:cover}
+#luna .luna-chat {margin:0;min-width:0;letter-spacing:normal;text-transform:none}
+#luna .luna-support {display:inline;padding:0;margin:0;background:transparent;font:inherit}
+#luna h2,#luna p {text-align:left;text-transform:none}
+#luna .luna-chat::after,#luna .luna-support::after {content:none}
