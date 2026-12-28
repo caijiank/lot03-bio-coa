@@ -5,3 +5,8 @@
 #batch-records,#briefForm34{scroll-margin-top:8rem}
 .rfq-selected{padding:14px 18px;border-inline-start:4px solid var(--accent);background:var(--soft);overflow-wrap:anywhere}
 .rfq-selected[hidden]{display:none}
+.brief34 .rfq-choice{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+.brief34 .rfq-selected .rfq-choice{margin-top:12px}
+.brief34 .rfq-choice[hidden],.brief34 .rfq-choice a[hidden]{display:none}
+.brief34 .rfq-choice select{appearance:auto;width:100%;min-width:0;max-width:100%;min-height:46px;box-sizing:border-box;font:inherit;font-size:1rem;border:1px solid var(--accent);border-radius:8px;padding:10px;background:#fff;color:#182e38}
+.brief34 .rfq-choice select:focus-visible{outline:3px solid currentColor;outline-offset:2px}
