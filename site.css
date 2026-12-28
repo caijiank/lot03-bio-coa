@@ -5,3 +5,13 @@ h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1,h2,h3{line-height:1.07;letter-spac
 @media(max-width:660px){.strip .row{gap:3px;font-size:12px}.strip a{overflow-wrap:anywhere}.hero,.folio .hero,.product,.grid{grid-template-columns:1fr}.folio .hero img{grid-area:auto}.hero img,.folio .hero img{max-height:220px;height:220px}.hero>div{padding:26px 21px}.hero h1{font-size:39px}header{padding:18px 0}nav{gap:10px 16px}nav a{font-size:14px}.band{gap:8px;padding:16px 0}.band a{font-size:12px}.band b{font-size:25px}.grid{gap:12px}.actions{gap:12px;font-size:14px}.btn{padding:12px 14px}.tools>*{width:100%;flex:auto}.panel,.card{padding:18px}.card img{height:160px}section{margin:32px 0}article[data-lot]{grid-template-columns:1fr 1fr;gap:10px}article[data-lot] a:first-child{grid-column:1/-1}.intro{padding:24px 0 10px}.intro p{font-size:16px}footer{margin-top:40px}.product img{height:190px}}
 
 .strip .row{column-gap:12px}.strip span,.strip a{overflow-wrap:anywhere}.strip span{font-weight:600}footer .row>div{max-width:100%}@media(max-width:660px){.strip .row{display:grid;grid-template-columns:1fr}.strip span{font-size:12px}}
+
+/* Reference index, US English */
+#record-shortcuts{box-sizing:border-box;max-width:1120px;width:92%;margin:36px auto;padding:22px 0;border-top:1px solid currentColor;text-align:left;line-height:1.5;clear:both}
+#record-shortcuts h2{margin:0 0 8px;font:600 clamp(20px,2vw,27px)/1.25 system-ui;letter-spacing:-.02em;color:inherit}
+#record-shortcuts p{margin:0 0 16px;max-width:76ch;font:400 15px/1.55 system-ui;color:inherit}
+#record-shortcuts .record-jumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:12px}
+#record-shortcuts .record-jumps a{box-sizing:border-box;display:block;min-height:54px;padding:14px 16px;border:1px solid #c1cec9;border-radius:10px;background:#f4f8f6;color:#143e35;text-transform:none;text-decoration:none;font:400 14px/1.5 system-ui;overflow-wrap:anywhere;letter-spacing:normal}
+#record-shortcuts .record-jumps a:hover,#record-shortcuts .record-jumps a:focus-visible{background:#e1f2eb;outline:2px solid #246453;outline-offset:1px}
+#record-shortcuts .record-jumps strong{display:block;font-size:16px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+#record-shortcuts .record-jumps strong:after{content:" →"}
