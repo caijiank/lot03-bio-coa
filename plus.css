@@ -273,3 +273,19 @@ a.btn[data-editor-wa="1"]{background:#edf7f2;color:#124d3d}
 #wa95 .wa-row small{overflow-wrap:anywhere}
 @media(max-width:420px){#wa95 .wa-bar button.wa-action{font-size:14px;padding:0 12px;gap:5px}}
 @media(max-width:350px){#wa95 .wa-bar button.wa-action{font-size:13px;padding:0 9px}}
+
+/* Brand partnerships */
+header nav a.bp96{color:var(--accent,#075f57);font-weight:700;text-underline-offset:4px}
+header nav a.bp96:hover{text-decoration:underline}
+@media(max-width:760px){
+body header .top:has(.bp96),body .top:has(.bp96){height:auto;min-height:84px}
+body header .top nav a.bp96,body header .main25 a.bp96{grid-column:1/-1;order:9;text-align:center;justify-content:center;display:flex;line-height:1.3;padding:6px 0;border-top:1px solid #a4b7b74d;font-size:13px}
+}
+@media(min-width:761px){
+body header .top nav:has(.bp96),body .atlas3 nav:has(.bp96){gap:0 clamp(6px,.85vw,16px)}
+header .top nav a.bp96,body.atlas3 header nav:not(.shown) a.bp96,header .main25 a.bp96{max-width:7.5em;white-space:normal;text-align:center;line-height:1.12}
+}
+@media(min-width:1151px) and (max-width:1370px){
+body.atlas3 header .wrap nav:has(.bp96){gap:7px;font-size:12px}
+body.atlas3 header .wrap nav select{max-width:78px}
+}
