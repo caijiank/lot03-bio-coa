@@ -332,7 +332,7 @@ if(calc){
  host.id='wa95';
  const phone='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3.3 17.1A10 10 0 1 1 7 20.6L2 22Z"/><path d="M8 7q-1 7 9 10m-8-11 1 4-1 1m9 5-4-2-1 1"/></svg>';
  const row=n=>'<a class="wa-row" target="_blank" rel="noopener noreferrer" data-chat="'+n+'">'+phone+'<span><b></b><small dir="ltr">'+display[n]+'</small></span><i aria-hidden="true">↗</i></a>';
- host.innerHTML='<div class="wa-bar"><a data-chat="0" target="_blank" rel="noopener noreferrer">'+phone+'<b></b></a><button type="button" aria-expanded="false" aria-controls="wa-options"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 11l6-6 6 6"/></svg></button></div><div id="wa-options" role="region" hidden><div class="wa-head"><strong>WhatsApp</strong><button type="button">×</button></div><p></p>'+row(0)+row(1)+'</div>';
+ host.innerHTML='<div class="wa-bar"><button class="wa-action" type="button" aria-controls="wa-options" aria-expanded="false">'+phone+'WhatsApp</button></div><div id="wa-options" role="region" hidden><div class="wa-head"><strong>WhatsApp</strong><button type="button">×</button></div><p></p>'+row(0)+row(1)+'</div>';
  const el=s=>host.querySelector(s),panel=el('#wa-options'),toggle=el('.wa-bar button'),close=el('.wa-head button');
  const prior=document.querySelector('a.talk[href^="https://wa.me/"]');
  const tgText = {
@@ -350,6 +350,12 @@ if(calc){
  tgButton.setAttribute('aria-expanded','false');
  tgButton.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 3.3 2 10.9c-1.3.5-1.3 1.2-.2 1.6l5.1 1.6L18.3 7c.5-.3.9-.1.5.3l-9.2 8.3-.4 5 3-2.9 5.2 3.9c.9.5 1.5.3 1.7-.8L23 4.6c.3-1.3-.5-1.9-1.4-1.3Z"/></svg><b>Telegram</b>';
  host.prepend(tgButton);
+ const community=document.createElement('a');
+ community.className='wa-row wa-join';
+ community.href='https://chat.whatsapp.com/K17vRZOsp03FWNHS41x58D';
+ community.target='_blank';community.rel='noopener noreferrer';
+ community.innerHTML=phone+'<span><b></b><small>Certus Peptides Community</small></span><i aria-hidden="true">↗</i>';
+ panel.querySelector('[data-chat]').before(community);
  const tgRows=['https://t.me/+uhzLPbHU1wBlM2Y1','https://t.me/CertusPeptidesSupport'].map((url,i)=>{
    const link=document.createElement('a');
    link.href=url;link.className='wa-row tg-row';link.target='_blank';link.rel='noopener noreferrer';link.hidden=true;
@@ -360,13 +366,13 @@ if(calc){
    const service=telegram?'Telegram':'WhatsApp';
    panel.setAttribute('aria-label',service);
    el('.wa-head strong').textContent=service;
-   panel.querySelectorAll('p,[data-chat]').forEach(node=>node.hidden=telegram);
+   panel.querySelectorAll('p,.wa-join,[data-chat]').forEach(node=>node.hidden=telegram);
    tgRows.forEach(node=>node.hidden=!telegram);
    tgButton.setAttribute('aria-expanded',String(telegram));
  }
  tgButton.onclick=()=>{
    const open=tgButton.getAttribute('aria-expanded')!=='true';
-   opener=tgButton;show(open,false,open);
+   opener=tgButton;show(open,open);
    if(open)tgRows[0].focus({preventScroll:true});
  };
  const context=prior&&new URL(prior.href).searchParams.get('text');
@@ -375,17 +381,16 @@ if(calc){
    const desc=document.querySelector('#fb-purpose,#chat p');
    el('p').textContent=desc?.textContent||l[4];
    const contact='WhatsApp · '+l[0];
-   el('.wa-bar b').textContent=l[3];
-   el('.wa-bar a').setAttribute('aria-label',contact+' '+display[0]);
-   toggle.setAttribute('aria-label','WhatsApp · '+l[0]+' / '+l[1]);
    const names=tgText[key==='nb'?'no':key]||tgText.en;tgRows.forEach((node,i)=>node.querySelector('b').textContent=names[i]);
+   community.querySelector('b').textContent=names[0];
+   toggle.setAttribute('aria-label','WhatsApp');
    close.setAttribute('aria-label',l[2]);
    const source=location.origin+location.pathname;
    const intro=context||'Hello, I would like to contact the archive editors.';
    const href=nums.map(n=>'https://wa.me/'+n+'?text='+encodeURIComponent(intro+'\nSource: '+source));
    host.querySelectorAll('[data-chat]').forEach(a=>{
      const i=+a.dataset.chat;a.href=href[i];
-     if(a.matches('.wa-row'))a.querySelector('b').textContent=l[i];
+     if(a.matches('.wa-row'))a.querySelector('b').textContent=i?l[i]:names[1];
    });
    document.querySelectorAll('[data-editor-wa]').forEach(a=>{
      const i=+a.dataset.editorWa;
@@ -401,15 +406,13 @@ if(calc){
  document.body.append(host);
  update();
  document.documentElement.classList.add('wa95-ready');
- const key='archive-wa-dismiss-v1';
- let timer,opener=toggle;
- function show(open,auto=false,telegram=false){switchChannel(open&&telegram);
-   clearTimeout(timer);
-   panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open&&!telegram));
-   if(!auto)try{sessionStorage.setItem(key,'1')}catch{}
+ let opener=toggle;
+ function show(open,telegram=false){
+   switchChannel(open&&telegram);
+   panel.hidden=!open;panel.scrollTop=0;toggle.setAttribute('aria-expanded',String(open&&!telegram));
  }
  function dismiss(){show(false);if(opener.isConnected)opener.focus({preventScroll:true})}
- toggle.onclick=()=>{opener=toggle;show(panel.hidden||!tgRows[0].hidden)};
+ toggle.onclick=()=>{opener=toggle;show(panel.hidden||!tgRows[0].hidden);if(!panel.hidden)community.focus({preventScroll:true})};
  close.onclick=dismiss;
  host.addEventListener('click',e=>{if(e.target.closest('a'))show(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)dismiss()});
@@ -421,9 +424,6 @@ if(calc){
  document.addEventListener('focusin',e=>{if(!panel.hidden&&!host.contains(e.target))show(false)});
  new MutationObserver(()=>queueMicrotask(update)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  addEventListener('hashchange',()=>{show(false);update()});
- let seen=false;
- try{seen=!!sessionStorage.getItem(key)}catch{}
- if(!seen)timer=setTimeout(()=>{if(!document.getElementById('quick-quote95')&&!document.querySelector('dialog[open],input:focus,textarea:focus,select:focus'))show(true,true)},2200);
 })();
 
 

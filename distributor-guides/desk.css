@@ -19,3 +19,9 @@ body:has(details.tg28) details.talk[open]{padding-bottom:56px;z-index:1001}
 body:has(details.tg28) details.talk[open] summary{position:absolute;right:0;bottom:0}
 body:has(details.talk[open]) details.tg28{z-index:1002}
 @media print{details.tg28{display:none}}
+
+details.tg28.wa28 summary,details.tg28.wa28 div a{background:#087452;color:#fff}
+details.tg28.wa28[open] summary,details.tg28.wa28 summary:hover,details.tg28.wa28 div a:hover{background:#06553e;color:#fff}
+details.tg28.wa28 div a:not(:first-child){background:#e4f5ec;color:#064c38}
+details.tg28.wa28 div small{display:block;font-weight:500;font-size:.89em;margin-top:3px}
+@media(max-width:350px){details.tg28 summary{padding-inline:10px;font-size:14px}details.tg28.pair{right:151px}}
