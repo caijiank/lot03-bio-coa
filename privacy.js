@@ -10,7 +10,7 @@ const panel=document.createElement('aside')
 panel.className='consent';panel.hidden=true
 panel.innerHTML='<b></b><p></p><div class="controls"><button></button><button></button></div>'
 panel.querySelector('b').textContent=t('Optional analytics','可选访问统计')
-panel.querySelector('p').textContent=t('Allow Google Analytics cookies for site traffic? We group product views and omit search terms. You can change this choice in the footer.','是否允许 Google Analytics 使用 Cookie 统计流量？产品页按类别汇总，不发送搜索词。可在页脚更改选择。')
+panel.querySelector('p').textContent=t('Allow Google Analytics cookies and traffic reporting to certuspeptides.top (page paths, country, campaign, referral domain and interactions)? We group product views and omit search terms. You can change this choice in the footer.','是否允许 Google Analytics 使用 Cookie，并将路径、地区、推广渠道、来源域名和互动次数报送 certuspeptides.top？产品页按类别汇总，不发送搜索词。可在页脚更改选择。')
 const [no,yes]=panel.querySelectorAll('button')
 no.textContent=t('Decline','拒绝');yes.textContent=t('Allow','允许')
 const footer=document.querySelector('footer .row'),settings=document.createElement('button')
@@ -31,6 +31,7 @@ function enable(){
 function choose(value){
  try{localStorage.setItem(key,value)}catch{}
  panel.hidden=true
+ window.dispatchEvent(new Event('traffic-choice'))
  if(value==='yes'){window['ga-disable-'+id]=false;enable()}
  else{
  window['ga-disable-'+id]=true
