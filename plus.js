@@ -389,7 +389,7 @@ if(calc){
  addEventListener('hashchange',()=>{show(false);update()});
  let seen=false;
  try{seen=!!sessionStorage.getItem(key)}catch{}
- if(!seen)timer=setTimeout(()=>{if(!document.querySelector('dialog[open],input:focus,textarea:focus,select:focus'))show(true,true)},2200);
+ if(!seen)timer=setTimeout(()=>{if(!document.getElementById('quick-quote95')&&!document.querySelector('dialog[open],input:focus,textarea:focus,select:focus'))show(true,true)},2200);
 })();
 
 
@@ -487,4 +487,88 @@ if(calc){
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
+})();
+
+;(() => {
+  const words = {"en": ["Prefer WhatsApp?", "Ask our independent B2B team for a quote and current availability. Your draft includes this page and your topic.", "For support from the original publisher, use its own contact details.", "Chat with procurement", "WhatsApp assistant", "Use the detailed form", "Inquiry type", "Wholesale quote", "Testing", "Custom packaging", "Restocking", "Hello! Could you confirm availability and send me a quote?", "Prepare a detailed inquiry", "Item and specification", "Quantity and unit", "Destination", "Documents needed"], "de": ["Lieber per WhatsApp?", "Fragen Sie unser unabhängiges B2B-Team nach einem Angebot und der Verfügbarkeit. Der Entwurf enthält diese Seite und Ihr Thema.", "Für Hilfe vom Originalanbieter wenden Sie sich direkt an ihn.", "Einkauf kontaktieren", "WhatsApp-Assistenz", "Zum Anfrageformular", "Anliegen", "Großhandelsangebot", "Prüfung", "Individuelle Verpackung", "Nachbestellung", "Guten Tag! Können Sie die Verfügbarkeit bestätigen und ein Angebot senden?", "Detaillierte Anfrage vorbereiten", "Artikel und Spezifikation", "Menge und Einheit", "Zielort", "Benötigte Unterlagen"], "fr": ["Vous préférez WhatsApp ?", "Demandez un devis et les disponibilités à notre équipe B2B indépendante. Le brouillon indique cette page et votre demande.", "Pour obtenir l’aide de l’éditeur d’origine, contactez-le directement.", "Contacter le service achats", "Assistance WhatsApp", "Ouvrir le formulaire détaillé", "Objet", "Devis de gros", "Analyses", "Emballage personnalisé", "Réapprovisionnement", "Bonjour, pourriez-vous confirmer les disponibilités et me transmettre un devis ?", "Préparer une demande détaillée", "Article et spécification", "Quantité et unité", "Destination", "Documents requis"], "es": ["¿Prefiere WhatsApp?", "Pida presupuesto y consulte la disponibilidad con nuestro equipo B2B independiente. El borrador incluye esta página y el tema.", "Para obtener asistencia del editor original, contacte directamente con él.", "Hablar con compras", "Asistente de WhatsApp", "Usar el formulario detallado", "Consulta", "Presupuesto mayorista", "Análisis", "Envase personalizado", "Reposición", "Hola, ¿podrían confirmar la disponibilidad y enviarme un presupuesto?", "Preparar una consulta detallada", "Artículo y especificación", "Cantidad y unidad", "Destino", "Documentos necesarios"], "it": ["Preferisci WhatsApp?", "Chiedi un preventivo e verifica la disponibilità con il nostro team B2B indipendente. La bozza include questa pagina e l’argomento.", "Per assistenza dall’editore originale, contattalo direttamente.", "Contatta l’ufficio acquisti", "Assistente WhatsApp", "Apri il modulo dettagliato", "Richiesta", "Preventivo all’ingrosso", "Analisi", "Confezione personalizzata", "Riassortimento", "Buongiorno, potete confermare la disponibilità e inviarmi un preventivo?", "Prepara una richiesta dettagliata", "Articolo e specifiche", "Quantità e unità", "Destinazione", "Documenti richiesti"], "pt": ["Prefere o WhatsApp?", "Peça um orçamento e consulte a disponibilidade junto da nossa equipa B2B independente. O rascunho inclui esta página e o assunto.", "Para obter apoio do editor original, contacte-o diretamente.", "Falar com a equipa de compras", "Assistente do WhatsApp", "Usar o formulário detalhado", "Assunto", "Orçamento grossista", "Análises", "Embalagem personalizada", "Reposição", "Olá! Podem confirmar a disponibilidade e enviar-me um orçamento?", "Preparar um pedido detalhado", "Artigo e especificação", "Quantidade e unidade", "Destino", "Documentos necessários"], "nl": ["Liever via WhatsApp?", "Vraag ons onafhankelijke B2B-team om een offerte en controleer de beschikbaarheid. Het concept bevat deze pagina en je onderwerp.", "Neem voor hulp van de oorspronkelijke uitgever rechtstreeks contact met hen op.", "Chat met het inkoopteam", "WhatsApp-assistent", "Open het aanvraagformulier", "Onderwerp", "Groothandelsofferte", "Analyse", "Verpakking op maat", "Nabestelling", "Goedendag, kunt u de beschikbaarheid bevestigen en een offerte sturen?", "Uitgebreide aanvraag voorbereiden", "Artikel en specificatie", "Aantal en eenheid", "Bestemming", "Vereiste documenten"], "sv": ["Föredrar du WhatsApp?", "Be vårt oberoende B2B-team om en offert och aktuell tillgänglighet. Utkastet innehåller denna sida och ditt ämne.", "Kontakta den ursprungliga utgivaren direkt för support.", "Kontakta inköp", "WhatsApp-assistent", "Öppna formuläret", "Ämne", "Grossistoffert", "Analys", "Anpassad förpackning", "Påfyllning", "Hej! Kan ni bekräfta tillgängligheten och skicka en offert?", "Förbered en detaljerad förfrågan", "Artikel och specifikation", "Antal och enhet", "Destination", "Dokument som behövs"], "da": ["Foretrækker du WhatsApp?", "Bed vores uafhængige B2B-team om et tilbud og aktuel tilgængelighed. Udkastet indeholder denne side og dit emne.", "Kontakt den oprindelige udgiver direkte for support.", "Kontakt indkøb", "WhatsApp-assistent", "Åbn formularen", "Emne", "Engrostilbud", "Analyse", "Tilpasset emballage", "Genbestilling", "Hej! Kan I bekræfte tilgængeligheden og sende et tilbud?", "Forbered en detaljeret forespørgsel", "Vare og specifikation", "Antal og enhed", "Destination", "Nødvendige dokumenter"], "nb": ["Foretrekker du WhatsApp?", "Be vårt uavhengige B2B-team om tilbud og tilgjengelighet. Utkastet inneholder denne siden og emnet ditt.", "Kontakt den opprinnelige utgiveren direkte for hjelp.", "Kontakt innkjøp", "WhatsApp-assistent", "Åpne skjemaet", "Emne", "Grossisttilbud", "Analyse", "Tilpasset emballasje", "Etterbestilling", "Hei! Kan dere bekrefte tilgjengelighet og sende et tilbud?", "Forbered en detaljert forespørsel", "Vare og spesifikasjon", "Antall og enhet", "Destinasjon", "Nødvendige dokumenter"], "fi": ["Käytätkö mieluummin WhatsAppia?", "Pyydä riippumattomalta B2B-tiimiltämme tarjous ja saatavuustiedot. Luonnos sisältää tämän sivun ja aiheesi.", "Saat julkaisijan tukea ottamalla suoraan yhteyttä alkuperäiseen julkaisijaan.", "Ota yhteyttä hankintaan", "WhatsApp-avustaja", "Avaa lomake", "Aihe", "Tukkutarjous", "Testaus", "Räätälöity pakkaus", "Täydennystilaus", "Hei! Voitteko vahvistaa saatavuuden ja lähettää tarjouksen?", "Valmistele yksityiskohtainen kysely", "Tuote ja tekniset tiedot", "Määrä ja yksikkö", "Määränpää", "Tarvittavat asiakirjat"], "zh": ["更喜欢使用 WhatsApp？", "向独立 B2B 团队咨询报价和供货情况。消息草稿会注明本页网址及咨询类型。", "如需原发布方支持，请直接联系原发布方。", "联系采购团队", "WhatsApp 助理", "填写详细询价表", "咨询类型", "批发询价", "检测", "包装定制", "补货", "您好，请问当前有货吗？请提供报价。", "准备详细询价", "产品及规格", "数量及单位", "目的地", "所需文件"]};
+  const mode = 'git';
+  const routes = {git:/\/(quote|contact)\.html$/, fifty:/\/contact\/?$/, direct:/\/contact\/?$/, library:/^#(quote|contact)(?:\?|$)/};
+  const selected = ['wholesale','testing','oem','storage'];
+  let lastRoute = '', topic = Math.max(0,selected.indexOf(new URLSearchParams(location.search).get('service')));
+  function mount() {
+    const spa = mode === 'library';
+    const url = spa ? location.hash : location.pathname;
+    const match = routes[mode].exec(url);
+    if (!match) return;
+    const article = mode === 'direct' ? document.querySelector('body>article') : document.querySelector('main');
+    const before = spa ? article?.querySelector('.head') : article?.querySelector('h1');
+    if (!before || (spa && !article.querySelector('.tool78'))) return;
+    const lang = (document.documentElement.lang||'en').toLowerCase().split('-')[0];
+    const l = words[lang] || words.en;
+    const source = location.origin + location.pathname + (spa ? '#' + match[1] : '');
+    const key = lang + source;
+    const current = document.getElementById('quick-quote95');
+    if (key === lastRoute && current) return;
+    current?.remove();
+    lastRoute = key;
+    const card = document.createElement('div');
+    card.id = 'quick-quote95';
+    card.setAttribute('translate','no');
+    card.style.cssText = 'display:block;grid-column:1/-1;max-width:100%;min-width:0;width:100%;margin:1.2rem 0;clear:both;box-sizing:border-box;container-type:inline-size';
+    const root = card.attachShadow({mode:'open'});
+    root.innerHTML = `<style>
+    *{box-sizing:border-box}
+    section{background:linear-gradient(120deg,#edf9f4,#f8fbfc);color:#153d43;border:1px solid #b8ddd2;border-radius:18px;padding:clamp(16px,3cqw,30px);font:400 16px/1.5 system-ui,sans-serif;text-transform:none;letter-spacing:normal;text-align:left;overflow-wrap:anywhere;display:grid;align-items:center;gap:18px 32px}
+    h2{color:#143c43;font-size:clamp(23px,4cqw,32px);line-height:1.14;margin:6px 0 10px;letter-spacing:-.035em}
+    p{margin:0;max-width:58ch;color:#315663}small{display:block;margin:.55rem 0 0;color:#435d66;font-size:.85rem}
+    strong{color:#096246;font-size:.8rem;font-weight:750;text-transform:uppercase;letter-spacing:.07em}
+    .options{display:grid;gap:9px;min-width:0}
+    a,select{font:inherit;width:100%;border-radius:11px;border:1px solid #8fbab0;background:white;color:#105644;min-height:46px;min-width:0;text-decoration:none}
+    a{padding:11px 10px;text-align:center;font-weight:650;font-size:15px;line-height:1.4;display:flex;align-items:center;justify-content:center;gap:8px}
+    .primary,a:hover{background:#096347;color:white;border-color:#096347}
+    .primary:hover{background:#074a37}
+    select{display:block;padding:7px 9px;color:#163d43;margin-top:4px;max-width:100%;text-overflow:ellipsis}
+    label{font-weight:600;font-size:.88rem}select{font-size:16px;font-weight:450}
+    svg{flex:none}a:focus-visible,select:focus-visible{outline:3px solid #115879;outline-offset:2px}
+    a.more{font-size:.91rem;min-height:0;display:inline-flex;justify-content:start;text-align:left;width:auto;border:0;background:none;padding:0;margin-top:.85rem;color:#125e52;text-decoration:underline;text-underline-offset:3px}
+    @container (min-width:680px){section{grid-template-columns:minmax(0,1fr) minmax(250px,34%)}}
+    </style><section aria-labelledby="qtitle"><div><strong>B2B · WhatsApp</strong><h2 id="qtitle">${l[0]}</h2><p>${l[1]}</p>${mode==='git'?'':'<small>'+l[2]+'</small>'}</div>
+    <div class="options"><label>${l[6]}<select></select></label><a class="primary" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17a10 10 0 1 1 3.7 3.8L2 22l1.5-5Z"/><path d="M8 7c-1.6 1.4-.7 4.5 2 7s5.7 3.4 7 1.5l-2.8-2-1.2 1a10 10 0 0 1-3.7-3.9l.9-1.2L8.8 7Z"/></svg><span>${l[3]} ↗</span></a><a class="assistant" rel="noopener noreferrer" target="_blank">${l[4]} ↗</a></div></section>`;
+    const select = root.querySelector('select');
+    selected.forEach((v,i)=>select.add(new Option(l[7+i],v)));
+    select.selectedIndex = topic;
+    const detail = document.createElement('a');
+    detail.className = 'more';
+    detail.textContent = l[12] + ' ↗';
+    root.querySelector('section>div').append(detail);
+    if (mode==='git') {
+      detail.href = 'quote.html#briefForm34';
+      detail.textContent = l[5] + (match[1]==='quote'?' ↓':' ↗');
+    } else {
+      detail.target = '_blank';
+      detail.rel = 'noopener noreferrer';
+    }
+    function update() {
+      topic = select.selectedIndex;
+      const text = [l[11], 'B2B · ' + l[topic+7], 'Source: ' + source];
+      const href = (number,kind,extra=[]) => 'https://wa.me/' + number + '?text=' + encodeURIComponent([...text,kind,...extra].join('\n'));
+      root.querySelector('.primary').href = href('15054034219','Quick quote · Business');
+      root.querySelector('.assistant').href = href('447344068989','Quick quote · Assistant');
+      if (mode!=='git') detail.href = href('15054034219','Detailed quote · Business',['',...l.slice(13).map(item=>item+'  ____')]);
+    }
+    select.addEventListener('change',update);
+    update();
+    before.after(card);
+  }
+  function start(){
+    if(mode==='library'){
+      const main = document.querySelector('main');
+      if(main)new MutationObserver(mount).observe(main,{childList:true});
+      window.addEventListener('hashchange',mount);
+    }
+    new MutationObserver(mount).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    mount();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
 })();
