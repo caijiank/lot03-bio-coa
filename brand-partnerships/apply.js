@@ -1,3 +1,56 @@
+;(()=>{
+ const box=document.getElementById('network');
+ if(!box)return;
+ const sites=[["Peptides Online","peptidesonline.top","/"],["Evolve Bio Peptides","evolvebiopeptides.top","/"],["Pyxax","pyxax.top","/"],["NEXAPH","www.nexaph.top","/nexaph/"],["Uther Peptide","www.utherpeptide.top","/uther/"],["Cedar","fieldbookcedar.top","/"],["Orbit","fieldbookorbit.top","/"],["Fjord","fieldbookfjord.top","/"],["Prism","fieldbookprism.top","/"],["Maple","fieldbookmaple.top","/"],["Delta","fieldbookdelta.top","/"],["Heath","fieldbookheath.top","/"],["Atlas","fieldbookatlas.top","/"],["Coral","fieldbookcoral.top","/"],["Grove","fieldbookgrove.top","/"],["Alder","alderpeptides.top","/"],["Ash","ashpeptides.top","/"],["Aspen","aspenpeptides.top","/"],["Bay","baypeptides.top","/"],["Birch","birchpeptides.top","/"],["Brook","brookpeptides.top","/"],["Cove","covepeptides.top","/"],["Dawn","dawnpeptides.top","/"],["Dune","dunepeptides.top","/"],["Elm","elmpeptides.top","/"],["Fern","fernpeptides.top","/"],["Flint","flintpeptides.top","/"],["Iris","irispeptides.top","/"],["Juniper","juniper.top","/"],["Linden","lindenpeptides.top","/"],["Lumen","lumenpeptides.top","/"],["Lyra","lyrapeptides.top","/"],["Moss","mosspeptides.top","/"],["Ochre","ochrepeptides.top","/"],["Pine","pinepeptides.top","/"],["Reed","reedpeptides.top","/"],["Reef","reefpeptides.top","/"],["Ridge","ridgepeptides.top","/"],["Rowan","rowanpeptides.top","/"],["Sage","sagepeptides.top","/"],["Slate","slatepeptides.top","/"],["Snow","snowpeptides.top","/"],["Vale","valepeptides.top","/"],["Willow","willowpeptides.top","/"],["Wren","wrenpeptides.top","/"],["Aster Vale","astervalepeptides.top","/"],["Boreal Ink","borealinkpeptides.top","/"],["Calder Point","calderpointpeptides.top","/"],["Dune & Reed","dunereedpeptides.top","/"],["Estuary","estuarypeptides.top","/"],["Flint Grove","flintgrovepeptides.top","/"],["Glasshaven","glasshavenpeptides.top","/"],["Highland Row","highlandrowpeptides.top","/"],["Iris Lane","irislanepeptides.top","/"],["Juniper Vale","junipervalepeptides.top","/"],["Kite & Loom","kiteloompeptides.top","/"],["Lumen Bay","lumenbaypeptides.top","/"],["Mallow Press","mallowpresspeptides.top","/"],["North Quay","northquaypeptides.top","/"],["Oriel Leaf","orielleafpeptides.top","/"],["Palisade","palisadepeptides.top","/"],["Quartz Cove","quartzcovepeptides.top","/"],["Rill House","rillhousepeptides.top","/"],["Solstice Ink","solsticeinkpeptides.top","/"],["Tern & Tide","terntidepeptides.top","/"],["Umber Leaf","umberleafpeptides.top","/"],["Vista Fold","vistafoldpeptides.top","/"],["Willowmere","willowmerepeptides.top","/"],["Xylo Bay","xylobaypeptides.top","/"],["Yarrow Press","yarrowpresspeptides.top","/"],["Zephyr Row","zephyrrowpeptides.top","/"],["Arc & Ash","arcashpeptides.top","/"],["Blue Meridian","bluemeridianpeptides.top","/"],["Copper Elm","copperelmpeptides.top","/"],["Delta Lane","deltalanepeptides.top","/"],["Echo Quay","echoquaypeptides.top","/"],["Fernwick","fernwickpeptides.top","/"],["Goldfinch","goldfinchpeptides.top","/"],["Harbor Grey","harborgreypeptides.top","/"],["Indigo Vale","indigovalepeptides.top","/"],["Jade Summit","jadesummitpeptides.top","/"],["Keel & Coir","keelcoirpeptides.top","/"],["Lakeward","lakewardpeptides.top","/"],["Mineral Row","mineralrowpeptides.top","/"],["Nightingale","nightingalepeptides.top","/"],["Ochre Bay","ochrebaypeptides.top","/"],["Pineward","pinewardpeptides.top","/"],["Quiet Strand","quietstrandpeptides.top","/"],["Redwood Line","redwoodlinepeptides.top","/"],["Stonehaven","stonehavenpeptides.top","/"],["Tidal Arch","tidalarchpeptides.top","/"],["Upper Meadow","uppermeadowpeptides.top","/"],["Verdant Hill","verdanthillpeptides.top","/"],["Westmere","westmerepeptides.top","/"],["Zenith Fold","zenithfoldpeptides.top","/"],["Certus Peptides","certuspeptides.top","/"]], local=box.dataset.host, main='certuspeptides.top';
+ const rank=h=>h===local?0:h===main?1:2;
+ sites.sort((a,b)=>rank(a[1])-rank(b[1])||a[0].localeCompare(b[0],'en'));
+ const el=id=>document.getElementById(id);
+ const list=el('site-results'),query=el('site-search'),prev=el('site-prev'),next=el('site-next'),status=el('site-status');
+ const node=(name,text,cls)=>{const n=document.createElement(name);n.textContent=text;if(cls)n.className=cls;return n};
+ const normalize=s=>s.toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[^a-z0-9]/g,'');
+ let start=0;
+ function draw(){
+   const term=normalize(query.value.trim().replace(/^(?:https?:\/\/)?([^/]+)\/.*$/i,'$1'));
+   const results=sites.filter(([name,host])=>normalize(name).includes(term)||normalize(host).includes(term));
+   list.replaceChildren();
+   for(const [name,host,path] of results.slice(start,start+6)){
+     const row=node('li',''),link=node('a',''),copy=node('span','','site-copy');
+     link.href='https://'+host+path;
+     const here=host===local;
+     if(!here){link.target='_blank';link.rel='noopener noreferrer nofollow'}
+     link.className=here?'here':'away';
+     const icon=node('span',name.split(/\s+/).filter(w=>w!=='&').map(w=>w[0]).slice(0,2).join('') || name[0],'site-mono');
+     icon.setAttribute('aria-hidden','true');
+     const out=node('span',here?'→':'↗','site-go');out.setAttribute('aria-hidden','true');
+     const extra=here?'Current site':host===main?'Partnership desk':'';
+     copy.append(node('strong',name),node('small',host));
+     if(extra)copy.append(node('span',extra,'site-tag'));
+     link.append(icon,copy,out);row.append(link);list.append(row);
+   }
+   status.textContent=results.length===1?'1 matching site':results.length?(start+1)+'–'+Math.min(start+6,results.length)+' of '+results.length+' sites':'No matches. Try another name or domain.';
+   prev.disabled=start===0;next.disabled=start+6>=results.length;
+   box.querySelector('.switch-bottom div').hidden=results.length<=6;
+ }
+ function turn(delta){
+   start+=delta;draw();
+   if(prev.disabled)next.focus({preventScroll:true});
+   if(next.disabled)prev.focus({preventScroll:true});
+   if(list.getBoundingClientRect().top<document.querySelector('header').getBoundingClientRect().bottom)box.querySelector('.switch-tools').scrollIntoView({block:'start'});
+ }
+ prev.addEventListener('click',()=>turn(-6));
+ next.addEventListener('click',()=>turn(6));
+ query.addEventListener('input',()=>{start=0;draw()});
+ function reveal(){
+   if(location.hash==='#network'){box.open=true;box.scrollIntoView({block:'start'})}
+ }
+ box.querySelector('.switch-tools').hidden=false;
+ box.querySelector('.switch-bottom').hidden=false;
+ draw();
+ window.addEventListener('hashchange',reveal);
+ document.querySelectorAll('a[href="#network"]').forEach(a=>a.addEventListener('click',()=>{box.open=true}));
+ reveal();
+})();
+
 ;(() => {
   const endpoint = 'https://certuspeptides.top/api/certus/whatsapp';
   const domain = location.hostname.toLowerCase().replace(/^www\./,'');
