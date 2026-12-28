@@ -1,6 +1,21 @@
 # Pyxax — reference directory
 
-> Batch lookup | Pyxax. This independent index distinguishes editorial contact from the original publishers.
+> Pyxax | Peptide batch and COA lookup. This independent index distinguishes the archive editor from original document publishers.
+
+## Which Pyxax links point to individual records?
+
+The Pyxax directory contains 12 record pages among 70 links (17.1%). To reproduce this count, filter the exported URLs for filenames beginning with “record-”. The remaining 58 links include equipment listings and editorial notes.
+
+Record pages 12 · Other links 58
+
+When two strengths share a product name, keep the strength in your citation. A name alone can lead a reader to a different record. A page count cannot establish how many batches were tested.
+
+Snapshot date · 28 December 2026
+
+- [Interactive directory]({home})
+- [Source records in JSON](https://pyxax.top/docs/records.json)
+- [GHK-Cu 50mg](https://pyxax.top/record-ghk-cu-50mg.html)
+- [PRL-1SEM 10mg](https://pyxax.top/record-prl-1sem-10mg.html)
 
 ## Key pages
 
