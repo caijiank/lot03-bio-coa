@@ -335,6 +335,40 @@ if(calc){
  host.innerHTML='<div class="wa-bar"><a data-chat="0" target="_blank" rel="noopener noreferrer">'+phone+'<b></b></a><button type="button" aria-expanded="false" aria-controls="wa-options"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 11l6-6 6 6"/></svg></button></div><div id="wa-options" role="region" hidden><div class="wa-head"><strong>WhatsApp</strong><button type="button">×</button></div><p></p>'+row(0)+row(1)+'</div>';
  const el=s=>host.querySelector(s),panel=el('#wa-options'),toggle=el('.wa-bar button'),close=el('.wa-head button');
  const prior=document.querySelector('a.talk[href^="https://wa.me/"]');
+ const tgText = {
+   en:['Join the group','Private support'],zh:['加入群组','客服私聊'],
+   de:['Gruppe beitreten','Privater Support'],fr:['Rejoindre le groupe','Assistance en privé'],
+   es:['Unirse al grupo','Asistencia privada'],it:['Entra nel gruppo','Assistenza privata'],
+   nl:['Word lid van de groep','Privéchat'],pt:['Entrar no grupo','Apoio por mensagem privada'],
+   sv:['Gå med i gruppen','Privat support'],da:['Deltag i gruppen','Privat support'],
+   no:['Bli med i gruppen','Privat støtte'],fi:['Liity ryhmään','Yksityinen tuki']
+ };
+ const tgButton=document.createElement('button');
+ tgButton.type='button';
+ tgButton.className='tg-action';
+ tgButton.setAttribute('aria-controls','wa-options');
+ tgButton.setAttribute('aria-expanded','false');
+ tgButton.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 3.3 2 10.9c-1.3.5-1.3 1.2-.2 1.6l5.1 1.6L18.3 7c.5-.3.9-.1.5.3l-9.2 8.3-.4 5 3-2.9 5.2 3.9c.9.5 1.5.3 1.7-.8L23 4.6c.3-1.3-.5-1.9-1.4-1.3Z"/></svg><b>Telegram</b>';
+ host.prepend(tgButton);
+ const tgRows=['https://t.me/+uhzLPbHU1wBlM2Y1','https://t.me/CertusPeptidesSupport'].map((url,i)=>{
+   const link=document.createElement('a');
+   link.href=url;link.className='wa-row tg-row';link.target='_blank';link.rel='noopener noreferrer';link.hidden=true;
+   link.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 3.3 2 10.9c-1.3.5-1.3 1.2-.2 1.6l5.1 1.6L18.3 7c.5-.3.9-.1.5.3l-9.2 8.3-.4 5 3-2.9 5.2 3.9c.9.5 1.5.3 1.7-.8L23 4.6c.3-1.3-.5-1.9-1.4-1.3Z"/></svg><span><b></b><small dir="ltr">'+(i?'@CertusPeptidesSupport':'Certus Peptides Community')+'</small></span><i aria-hidden="true">↗</i>';
+   panel.append(link);return link;
+ });
+ function switchChannel(telegram){
+   const service=telegram?'Telegram':'WhatsApp';
+   panel.setAttribute('aria-label',service);
+   el('.wa-head strong').textContent=service;
+   panel.querySelectorAll('p,[data-chat]').forEach(node=>node.hidden=telegram);
+   tgRows.forEach(node=>node.hidden=!telegram);
+   tgButton.setAttribute('aria-expanded',String(telegram));
+ }
+ tgButton.onclick=()=>{
+   const open=tgButton.getAttribute('aria-expanded')!=='true';
+   opener=tgButton;show(open,false,open);
+   if(open)tgRows[0].focus({preventScroll:true});
+ };
  const context=prior&&new URL(prior.href).searchParams.get('text');
  function update(){
    const key=document.documentElement.lang.toLowerCase().split('-')[0],l=labels[key==='nb'?'no':key]||labels.en;
@@ -344,7 +378,7 @@ if(calc){
    el('.wa-bar b').textContent=l[3];
    el('.wa-bar a').setAttribute('aria-label',contact+' '+display[0]);
    toggle.setAttribute('aria-label','WhatsApp · '+l[0]+' / '+l[1]);
-   panel.setAttribute('aria-label','WhatsApp');
+   const names=tgText[key==='nb'?'no':key]||tgText.en;tgRows.forEach((node,i)=>node.querySelector('b').textContent=names[i]);
    close.setAttribute('aria-label',l[2]);
    const source=location.origin+location.pathname;
    const intro=context||'Hello, I would like to contact the archive editors.';
@@ -369,13 +403,13 @@ if(calc){
  document.documentElement.classList.add('wa95-ready');
  const key='archive-wa-dismiss-v1';
  let timer,opener=toggle;
- function show(open,auto=false){
+ function show(open,auto=false,telegram=false){switchChannel(open&&telegram);
    clearTimeout(timer);
-   panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+   panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open&&!telegram));
    if(!auto)try{sessionStorage.setItem(key,'1')}catch{}
  }
  function dismiss(){show(false);if(opener.isConnected)opener.focus({preventScroll:true})}
- toggle.onclick=()=>{opener=toggle;show(panel.hidden)};
+ toggle.onclick=()=>{opener=toggle;show(panel.hidden||!tgRows[0].hidden)};
  close.onclick=dismiss;
  host.addEventListener('click',e=>{if(e.target.closest('a'))show(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)dismiss()});
@@ -409,7 +443,7 @@ if(calc){
     group.translate = false;
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', 'Archive editors');
-    group.innerHTML = `
+    group.innerHTML = `<a href="https://t.me/+uhzLPbHU1wBlM2Y1" target="_blank" rel="noopener noreferrer" aria-label="Telegram · Certus Peptides Community" title="Telegram · Certus Peptides Community"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.6 3.3 2 10.9c-1.3.5-1.3 1.2-.2 1.6l5.1 1.6L18.3 7c.5-.3.9-.1.5.3l-9.2 8.3-.4 5 3-2.9 5.2 3.9c.9.5 1.5.3 1.7-.8L23 4.6c.3-1.3-.5-1.9-1.4-1.3Z"/></svg></a>
       <a aria-label="Instagram" href="https://www.instagram.com/hsuchiting/" target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.8"/><circle cx="12" cy="12" r="4.6"/><circle cx="18" cy="6.2" r="1.25" fill="currentColor" stroke="none"/>
