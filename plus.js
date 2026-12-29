@@ -494,18 +494,16 @@ if(calc){
     const [title,privateLabel,joinLabel]=captions[lang]||captions.en;
     linePrivate.title=privateLabel;
     linePrivate.setAttribute('aria-label',privateLabel);
-    group.style.flexWrap='wrap';
-    if(group.closest('.company-footer-grid')){
-      const cell=group.parentElement;
-      const arrange=()=>{
-        const width=cell.clientWidth,coarse=window.matchMedia('(pointer:coarse)').matches;
-        const n=group.children.length,cols=width >= n*(coarse?40:30)+2*(n-1)?n:Math.ceil(n/2);
-        const size=Math.max(26,Math.min(coarse?44:40,Math.floor((width-2*(cols-1))/cols)));
-        group.style.width=(cols*(size+2)-2)+'px';
-        for(const item of group.children)item.style.width=size+'px';
-      };
-      arrange();
-      if('ResizeObserver' in window)new ResizeObserver(arrange).observe(cell);
+    // Keep every social link in one row, including Email on narrow screens.
+    const count=group.children.length;
+    group.dataset.socialRow='single';
+    Object.assign(group.style,{
+      display:'grid',gridTemplateColumns:'repeat('+count+', minmax(0, 1fr))',
+      width:'100%',maxWidth:(count*42-2)+'px',minWidth:group.closest('.company-footer-grid')?'192px':'0',gap:'0',
+      alignItems:'center',boxSizing:'border-box'
+    });
+    for(const item of group.children){
+      Object.assign(item.style,{width:'100%',minWidth:'0',margin:'0',padding:'0'});
     }
     const join=document.createElement('a');
     join.dataset.lineGroup='';join.href="https://line.me/ti/g/7KdgyEFj8N";
