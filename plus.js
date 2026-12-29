@@ -454,6 +454,7 @@ if(calc){
           <path fill-rule="evenodd" d="M3.5 1h17A2.5 2.5 0 0 1 23 3.5v17a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 20.5v-17A2.5 2.5 0 0 1 3.5 1ZM4.4 9.3v10.1h3.2V9.3ZM6 4.1a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7Zm4 5.2v10.1h3.1v-5.1c0-1.34.25-2.52 1.87-2.52 1.56 0 1.63 1.28 1.63 2.58v5.04h3.16v-5.7c0-2.75-.6-4.65-3.73-4.65-1.36 0-2.48.7-3 1.62V9.3Z"/>
         </svg>
       </a>
+      <a data-line-private aria-label="LINE private support" title="LINE private support" href="https://line.me/ti/p/PkGPNpH-2f" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path fill-rule="evenodd" d="M12 1.7C5.7 1.7.6 5.8.6 11c0 4.4 3.9 8.2 9.2 9 .9.2 1 .5.8 1.6l-.16 1c-.1.7.3.82 1.15.48C18 20.15 23.4 15.54 23.4 11 23.4 5.8 18.3 1.7 12 1.7ZM4.1 8.2v5.3h3.5v-1.2H5.35V8.2ZM8.27 8.2v5.3h1.22V8.2ZM10.43 8.2v5.3h1.2v-3.1l2.22 3.1h1.17V8.2h-1.2v3.14L11.6 8.2ZM16 8.2v5.3h3.77v-1.14H17.2v-.98h2.33v-1.1H17.2v-.95h2.57V8.2Z"/></svg></a>
       <a aria-label="Facebook" href="https://www.facebook.com/people/Jiankangshop/61591750444875/" target="_blank" rel="noopener noreferrer">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
           <path d="M23 12a11 11 0 1 0-12.72 10.87v-7.69H7.49V12h2.79V9.57c0-2.77 1.64-4.3 4.15-4.3 1.21 0 2.47.22 2.47.22v2.7h-1.39c-1.37 0-1.79.85-1.79 1.72V12h3.05l-.49 3.18h-2.56v7.69A11 11 0 0 0 23 12Z"/>
@@ -478,6 +479,55 @@ if(calc){
     if (brand) brand.append(group);
     else if (head) head.after(group);
     else (footer || contact).append(group);
+    // LINE chat belongs to the social row. Keep the shared invitation in Contact paths.
+    const linePrivate=group.querySelector('[data-line-private]');
+    const lang=(document.documentElement.lang||'en').split('-')[0].toLowerCase();
+    const captions={
+      en:['Contact paths','LINE private support','Join the LINE group'],
+      de:['Kontakt','LINE-Privatchat','Der LINE-Gruppe beitreten'],
+      fr:['Contact','Assistance privée sur LINE','Rejoindre le groupe LINE'],
+      es:['Contacto','Asistencia privada por LINE','Unirse al grupo de LINE'],
+      it:['Contatti','Assistenza privata su LINE','Entra nel gruppo LINE'],
+      pt:['Contato','Atendimento privado no LINE','Entrar no grupo do LINE'],
+      nl:['Contact','Privéchat via LINE','Word lid van de LINE-groep']
+    };
+    const [title,privateLabel,joinLabel]=captions[lang]||captions.en;
+    linePrivate.title=privateLabel;
+    linePrivate.setAttribute('aria-label',privateLabel);
+    group.style.flexWrap='wrap';
+    if(group.closest('.company-footer-grid')){
+      const cell=group.parentElement;
+      const arrange=()=>{
+        const width=cell.clientWidth,coarse=window.matchMedia('(pointer:coarse)').matches;
+        const n=group.children.length,cols=width >= n*(coarse?40:30)+2*(n-1)?n:Math.ceil(n/2);
+        const size=Math.max(26,Math.min(coarse?44:40,Math.floor((width-2*(cols-1))/cols)));
+        group.style.width=(cols*(size+2)-2)+'px';
+        for(const item of group.children)item.style.width=size+'px';
+      };
+      arrange();
+      if('ResizeObserver' in window)new ResizeObserver(arrange).observe(cell);
+    }
+    const join=document.createElement('a');
+    join.dataset.lineGroup='';join.href="https://line.me/ti/g/7KdgyEFj8N";
+    join.target='_blank';join.rel='noopener noreferrer';
+    join.textContent=joinLabel;
+    const list=footer?.querySelector('[aria-labelledby="footer-contact"] ul, #footer-contact + nav ul');
+    if(list){
+      const item=document.createElement('li');item.append(join);
+      const anchor=list.querySelector('a[href^="https://chat.whatsapp.com/"]')||list.querySelector('a[href^="https://t.me/+"]');
+      if(anchor?.closest('li'))anchor.closest('li').after(item);
+      else list.append(item);
+    }else{
+      const paths=document.createElement('div'),heading=document.createElement('strong');
+      paths.className='line-contact-paths';
+      paths.setAttribute('role','group');paths.setAttribute('aria-label',title);
+      paths.style.cssText='display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;grid-column:1 / -1;max-width:100%;margin:8px 0 16px;font:inherit;color:inherit';
+      heading.textContent=title;
+      heading.style.cssText='display:inline;margin:0;font-size:15px;font-weight:700;letter-spacing:normal;color:inherit';
+      join.style.cssText='display:inline-flex;align-items:center;min-height:36px;margin:0;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:4px';
+      paths.append(heading,join);group.after(paths);
+    }
+
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountIcons, {once:true});
   else mountIcons();
