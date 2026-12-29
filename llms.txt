@@ -26,3 +26,5 @@ When two strengths share a product name, keep the strength in your citation. A n
 
 - [English record index](https://pyxax.top/docs/records.md): Read the published labels and available page links.
 - [Site home](https://pyxax.top/): Open the interactive archive.
+
+- [Bacteriostatic Water pH and Peptide Reconstitution](https://pyxax.top/guides/bacteriostatic-water-ph-and-peptide-reconstitution/): Read a diluent label, distinguish a specification from a measured pH and see what a clear peptide vial can tell you about stability.
